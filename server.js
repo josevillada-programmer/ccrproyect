@@ -106,7 +106,7 @@ app.post("/api/auth/register", (req, res) => {
 });
 
 // Obtener estado completo del sistema (respeta restricción de rol)
-app.get("/", (req, res) => {
+app.get("/api/state", (req, res) => {
   res.sendFile(path.join(__dirname, "INDEX.html"));
   const db = readDB();
   const rol = (req.headers["x-user-role"] || "user").toLowerCase();
