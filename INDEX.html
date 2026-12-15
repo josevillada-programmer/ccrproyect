@@ -1,0 +1,2061 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CCR - Control de Cómputo Remoto</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .legal-links-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 12px;
+    }
+    .legal-link-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-size: 12px;
+    }
+    .legal-link-btn:hover {
+      color: var(--text-primary);
+    }
+    .register-legal-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--text-secondary);
+    }
+    .register-legal-check input[type="checkbox"] {
+      margin-top: 2px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .register-legal-check .legal-link-btn {
+      display: inline;
+      padding: 0;
+      font-size: 12.5px;
+      color: var(--text-primary);
+    }
+    .info-modal-card {
+      max-width: 580px;
+    }
+    .info-modal-body {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 62vh;
+      overflow-y: auto;
+      padding-right: 4px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+    .info-modal-body h4 {
+      color: var(--text-primary);
+      font-size: 14.5px;
+      margin-top: 4px;
+    }
+    .info-modal-body ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .app-footer-bar {
+      margin-top: 28px;
+      padding: 16px 4px 8px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+    .app-footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .opt-box {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+    }
+    .opt-steps {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 10px;
+      background: rgba(148, 163, 184, 0.08);
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+    .opt-steps strong {
+      color: var(--text-primary);
+    }
+    .seat-alert-banner {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      background: rgba(245, 158, 11, 0.12);
+      color: #fbbf24;
+      font-size: 12.5px;
+      line-height: 1.4;
+    }
+    .cine-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      margin-top: 12px;
+      font-size: 12px;
+    }
+    .cine-legend > span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .translate-status-badge {
+      font-size: 11px;
+      color: var(--text-secondary);
+      opacity: 0.85;
+    }
+    .password-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .password-input-wrap input {
+      width: 100%;
+      padding-right: 42px;
+    }
+    .toggle-password-btn {
+      position: absolute;
+      right: 10px;
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      border-radius: 6px;
+    }
+    .toggle-password-btn:hover {
+      color: var(--text-primary);
+    }
+  </style>
+</head>
+<body>
+
+  <div id="authScreen" class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="logo-box">CCR</div>
+        <div style="flex:1;">
+          <h1>Control de Cómputo Remoto</h1>
+          <p>Plataforma Persistente con Node.js</p>
+        </div>
+        <div class="ui-controls-bar">
+          <select id="authLangSelect" class="glass-select" aria-label="Idioma" onchange="cambiarIdioma(this.value)">
+            <option value="es">ES</option>
+            <option value="en">EN</option>
+            <option value="ja">JA</option>
+            <option value="fr">FR</option>
+            <option value="de">DE</option>
+            <option value="pt">PT</option>
+            <option value="it">IT</option>
+            <option value="ko">KO</option>
+          </select>
+          <button type="button" class="glass-pill-btn theme-toggle-btn" onclick="alternarTema()">Claro</button>
+        </div>
+      </div>
+
+      <div class="auth-tabs">
+        <button id="tabLogin" class="auth-tab active" onclick="cambiarModoAuth('login')">Iniciar Sesión</button>
+        <button id="tabRegister" class="auth-tab" onclick="cambiarModoAuth('register')">Registrarse</button>
+      </div>
+
+      <form id="loginForm" class="auth-form" onsubmit="procesarLogin(event)">
+        <div class="form-group">
+          <label for="loginEmail">Correo institucional</label>
+          <input type="email" id="loginEmail" placeholder="admin@ccr.com.mx" required>
+        </div>
+        <div class="form-group">
+          <label for="loginPass">Contraseña</label>
+          <div class="password-input-wrap">
+            <input type="password" id="loginPass" placeholder="••••••••" required>
+            <button
+              type="button"
+              class="toggle-password-btn"
+              aria-label="Mostrar u ocultar contraseña"
+              onclick="alternarVisibilidadPassword('loginPass', this)"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <p id="loginError" class="error-msg"></p>
+        <button type="submit" class="btn-primary full-width">Acceder al Panel</button>
+      </form>
+
+      <form id="registerForm" class="auth-form hidden" onsubmit="procesarRegistro(event)">
+        <div class="form-group">
+          <label for="regName">Nombre completo</label>
+          <input type="text" id="regName" placeholder="Ej. Luis Hernández" required>
+        </div>
+        <div class="form-group">
+          <label for="regEmail">Correo institucional</label>
+          <input type="email" id="regEmail" placeholder="usuario@ccr.com.mx" required>
+        </div>
+        <div class="form-group">
+          <label for="regPass">Contraseña</label>
+          <div class="password-input-wrap">
+            <input type="password" id="regPass" minlength="6" placeholder="Mínimo 6 caracteres" required>
+            <button
+              type="button"
+              class="toggle-password-btn"
+              aria-label="Mostrar u ocultar contraseña"
+              onclick="alternarVisibilidadPassword('regPass', this)"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <label class="register-legal-check" for="regAcceptLegal">
+          <input type="checkbox" id="regAcceptLegal" required>
+          <span>
+            Acepto (solo una vez al crear mi cuenta) los
+            <button type="button" class="legal-link-btn" onclick="abrirModalInfo('terms')">Términos y Condiciones</button>
+            y la
+            <button type="button" class="legal-link-btn" onclick="abrirModalInfo('privacy')">Política de Privacidad</button>.
+          </span>
+        </label>
+        <p id="regMsg" class="error-msg"></p>
+        <button type="submit" class="btn-primary full-width">Registrar Cuenta de Usuario</button>
+      </form>
+
+      <div class="legal-links-bar">
+        <button type="button" class="legal-link-btn" onclick="abrirModalInfo('about')">Acerca de / Ayuda</button>
+        <button type="button" class="legal-link-btn" onclick="abrirModalInfo('privacy')">Política de Privacidad</button>
+        <button type="button" class="legal-link-btn" onclick="abrirModalInfo('terms')">Términos y Condiciones</button>
+        <span id="authTranslateStatus" class="translate-status-badge"></span>
+      </div>
+    </div>
+  </div>
+
+  <div id="appScreen" class="app-container hidden">
+    <header class="top-header">
+      <div class="brand">
+        <div class="logo-box">CCR</div>
+        <div>
+          <h1>CCR</h1>
+          <p id="userWelcome">Control de Cómputo Remoto</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="ui-controls-bar">
+          <select id="langSelect" class="glass-select" aria-label="Idioma" onchange="cambiarIdioma(this.value)">
+            <option value="es">ES · Español</option>
+            <option value="en">EN · English</option>
+            <option value="ja">JA · 日本語</option>
+            <option value="fr">FR · Français</option>
+          </select>
+          <button type="button" class="glass-pill-btn theme-toggle-btn" onclick="alternarTema()">Claro</button>
+        </div>
+        <span id="roleBadge" class="status-badge online">ROL</span>
+        <button class="btn-logout" onclick="cerrarSesion()">Cerrar sesión</button>
+      </div>
+    </header>
+
+    <section class="nav-section">
+      <span class="section-label">MENÚ PRINCIPAL</span>
+      <nav class="menu-grid">
+        <button class="menu-btn active" data-view="inicio" onclick="cambiarVista('inicio', this)">Inicio</button>
+        <button class="menu-btn" data-view="equipos" onclick="cambiarVista('equipos', this)">Equipos</button>
+        <button class="menu-btn" data-view="sesiones" onclick="cambiarVista('sesiones', this)">Sesiones</button>
+        <button class="menu-btn" data-view="analitica" onclick="cambiarVista('analitica', this)">Analítica</button>
+        <button class="menu-btn admin-only" data-view="clientes" onclick="cambiarVista('clientes', this)">Clientes</button>
+        <button class="menu-btn admin-only" data-view="reportes" onclick="cambiarVista('reportes', this)">Reportes</button>
+        <button class="menu-btn admin-only" data-view="ajustes" onclick="cambiarVista('ajustes', this)">Ajustes</button>
+      </nav>
+    </section>
+
+    <main class="dashboard">
+
+      <section id="view-inicio" class="view-section">
+        <div class="dashboard-title">
+          <h2>Panel principal</h2>
+          <p id="roleNotice">Estado sincronizado con la base de datos en Node.js</p>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card blue">
+            <strong class="kpi-number" id="kpi-total">0</strong>
+            <span class="kpi-label" id="kpi-label-total">Nodos registrados</span>
+          </div>
+          <div class="kpi-card green">
+            <strong class="kpi-number" id="kpi-online">0</strong>
+            <span class="kpi-label" id="kpi-label-online">En línea</span>
+          </div>
+          <div class="kpi-card amber">
+            <strong class="kpi-number" id="kpi-session">0</strong>
+            <span class="kpi-label" id="kpi-label-session">En sesión remota</span>
+          </div>
+          <div class="kpi-card red admin-only">
+            <strong class="kpi-number" id="kpi-maint">0</strong>
+            <span class="kpi-label">Mantenimiento</span>
+          </div>
+        </div>
+
+        <div class="split-grid">
+          <div class="panel-box" style="grid-column: 1 / -1;">
+  <div class="panel-box-header">
+    <h3>Álgebra Matricial (Matemáticas 4)</h3>
+    <span class="sub-tag">Matrices</span>
+  </div>
+
+  <div class="kpi-grid" style="margin-bottom: 14px;">
+    <div class="kpi-card blue">
+      <strong class="kpi-number" id="mat-dim">0x0</strong>
+      <span class="kpi-label">Dimensión matriz A</span>
+    </div>
+    <div class="kpi-card green">
+      <strong class="kpi-number" id="mat-traza">0</strong>
+      <span class="kpi-label">Traza (submatriz)</span>
+    </div>
+    <div class="kpi-card amber">
+      <strong class="kpi-number" id="mat-det">0.00</strong>
+      <span class="kpi-label">Determinante 2x2</span>
+    </div>
+  </div>
+
+  <div class="matrix-layout">
+    <div>
+      <strong style="display:block; margin-bottom:8px;">Matriz A (Estaciones: [En línea, En sesión, Potencia W, Costo $/h])</strong>
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Nodo / Fila</th>
+              <th>En línea</th>
+              <th>En sesión</th>
+              <th>Potencia (W)</th>
+              <th>Costo ($/h)</th>
+            </tr>
+          </thead>
+          <tbody id="matrixBodyA"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div>
+      <strong style="display:block; margin-bottom:8px;">Producto Matricial A · x (Vector x = [1, 1, 0.001, 1]ᵀ) y Transpuesta</strong>
+      <div id="matrixResultBox" class="opt-steps matrix-results"></div>
+    </div>
+  </div>
+</div>
+          <div class="panel-box">
+            <div class="panel-box-header">
+              <h3>Actividad Reciente en Base de Datos</h3>
+              <span class="sub-tag">Persistente</span>
+            </div>
+            <div id="recentActivityList" class="activity-list"></div>
+          </div>
+
+          <div class="panel-box">
+            <div class="panel-box-header">
+              <h3>Acciones</h3>
+            </div>
+            <div class="quick-actions">
+              <button class="btn-outline full-width admin-only" onclick="abrirModalEquipo()">Registrar nuevo equipo remoto</button>
+              <button class="btn-outline full-width" onclick="abrirModalSesion()">Elegir PC / Iniciar sesión</button>
+              <button class="btn-outline full-width admin-only" onclick="exportarCSV()">Descargar bitácora CSV</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-equipos" class="view-section hidden">
+        <div class="inventory-header">
+          <div>
+            <h2>Inventario de Equipos</h2>
+            <p class="subtitle">Estaciones de trabajo y servidores administrados por CCR</p>
+          </div>
+          <button class="btn-add admin-only" onclick="abrirModalEquipo()">+ Agregar Equipo</button>
+        </div>
+
+        <div class="filters">
+          <input type="text" id="searchInput" placeholder="Buscar por nombre, ID, IP o cliente..." onkeyup="renderEquipos()">
+          <select id="statusFilter" onchange="renderEquipos()">
+            <option value="Todos">Todos los estados</option>
+            <option value="En línea">En línea</option>
+            <option value="En sesión">En sesión</option>
+            <option value="Mantenimiento" class="admin-only">Mantenimiento</option>
+          </select>
+        </div>
+
+        <div class="device-list" id="deviceList"></div>
+      </section>
+
+      <section id="view-sesiones" class="view-section hidden">
+        <div class="inventory-header">
+          <div>
+            <h2>Sesiones Remotas Activas</h2>
+            <p class="subtitle">Control de sesiones de soporte remoto</p>
+          </div>
+          <button class="btn-add" onclick="abrirModalSesion()">+ Elegir PC</button>
+        </div>
+
+        <div id="activeSessionsList" class="device-list"></div>
+      </section>
+
+      <section id="view-analitica" class="view-section hidden">
+        <div class="dashboard-title">
+          <h2>Analítica operativa, eléctrica y de recursos</h2>
+          <p>Estadística de demanda, consumo eléctrico y optimización de recursos sobre CCR</p>
+        </div>
+
+        <div class="split-grid">
+          <div class="panel-box">
+            <div class="panel-box-header">
+              <h3>Estadística y Demanda</h3>
+              <span class="sub-tag">En vivo</span>
+            </div>
+
+            <div class="kpi-grid" style="margin-bottom: 16px;">
+              <div class="kpi-card blue">
+                <strong class="kpi-number" id="m3-media">0s</strong>
+                <span class="kpi-label">Media sesión</span>
+              </div>
+              <div class="kpi-card amber">
+                <strong class="kpi-number" id="m3-desv">0s</strong>
+                <span class="kpi-label">Desv. estándar</span>
+              </div>
+              <div class="kpi-card green">
+                <strong class="kpi-number" id="m3-proyeccion">0 PCs</strong>
+                <span class="kpi-label">Demanda proyectada</span>
+              </div>
+            </div>
+
+            <canvas id="m3ChartCanvas" width="460" height="210" style="width: 100%; max-width: 100%; border-radius: 10px;"></canvas>
+            <p id="m3SummaryText" class="subtitle" style="margin-top: 10px;"></p>
+
+            <div class="opt-box">
+              <div class="panel-box-header">
+                <h3>Optimización de Recursos</h3>
+                <span class="sub-tag">Optimización</span>
+              </div>
+
+              <div class="form-group">
+                <label for="m4CostoHora">Costo operativo por hora de PC en sesión ($)</label>
+                <input type="number" id="m4CostoHora" value="15" min="1" step="1" oninput="renderAnalitica()">
+              </div>
+              <div class="form-group">
+                <label for="m4CapacidadMax">Capacidad máxima de sesiones simultáneas</label>
+                <input type="number" id="m4CapacidadMax" value="10" min="1" step="1" oninput="renderAnalitica()">
+              </div>
+
+              <div class="kpi-grid" style="margin-top: 12px;">
+                <div class="kpi-card blue">
+                  <strong class="kpi-number" id="m4-optimo">—</strong>
+                  <span class="kpi-label">Asignación óptima</span>
+                </div>
+                <div class="kpi-card amber">
+                  <strong class="kpi-number" id="m4-costo">$0.00</strong>
+                  <span class="kpi-label">Costo mínimo estimado</span>
+                </div>
+                <div class="kpi-card green">
+                  <strong class="kpi-number" id="m4-holgura">0</strong>
+                  <span class="kpi-label">Holgura de capacidad</span>
+                </div>
+              </div>
+
+              <div id="m4ProcedureBox" class="opt-steps"></div>
+            </div>
+          </div>
+
+          <div class="panel-box">
+            <div class="panel-box-header">
+              <h3>Consumo y Variables Eléctricas</h3>
+              <span class="sub-tag">Modelo eléctrico</span>
+            </div>
+
+            <div class="form-group">
+              <label for="f2Voltaje">Voltaje de red (V)</label>
+              <input type="number" id="f2Voltaje" value="127" min="1" step="1" oninput="renderAnalitica()">
+            </div>
+            <div class="form-group">
+              <label for="f2PotenciaSesion">Potencia por PC en sesión (W)</label>
+              <input type="number" id="f2PotenciaSesion" value="180" min="1" step="5" oninput="renderAnalitica()">
+            </div>
+            <div class="form-group">
+              <label for="f2PotenciaLinea">Potencia por PC en línea / espera (W)</label>
+              <input type="number" id="f2PotenciaLinea" value="65" min="0" step="5" oninput="renderAnalitica()">
+            </div>
+
+            <div class="kpi-grid" style="margin-top: 14px;">
+              <div class="kpi-card blue">
+                <strong class="kpi-number" id="f2-potencia">0 W</strong>
+                <span class="kpi-label">Potencia total</span>
+              </div>
+              <div class="kpi-card amber">
+                <strong class="kpi-number" id="f2-corriente">0.00 A</strong>
+                <span class="kpi-label">Corriente (I = P/V)</span>
+              </div>
+              <div class="kpi-card green">
+                <strong class="kpi-number" id="f2-energia">0.0000 kWh</strong>
+                <span class="kpi-label">Energía sesiones</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-clientes" class="view-section hidden admin-only">
+        <div class="inventory-header">
+          <div>
+            <h2>Cartera de Clientes</h2>
+            <p class="subtitle">Empresas y PyMEs registradas en CCR</p>
+          </div>
+          <button class="btn-add admin-only" onclick="abrirModalCliente()">+ Nuevo Cliente</button>
+        </div>
+
+        <div id="clientsList" class="device-list"></div>
+      </section>
+
+      <section id="view-reportes" class="view-section hidden admin-only">
+        <div class="inventory-header">
+          <div>
+            <h2>Reportes y Bitácora Técnica</h2>
+            <p class="subtitle">Historial persistente de operaciones</p>
+          </div>
+          <button class="btn-add" onclick="exportarCSV()">Exportar CSV</button>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Folio</th>
+                <th>Fecha</th>
+                <th>Equipo</th>
+                <th>Acción Realizada</th>
+                <th>Técnico</th>
+                <th>Resultado</th>
+                <th class="admin-only">Acción</th>
+              </tr>
+            </thead>
+            <tbody id="reportsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="view-ajustes" class="view-section hidden admin-only">
+        <div class="dashboard-title">
+          <h2>Ajustes del Sistema CCR</h2>
+          <p>Parámetros del servidor central (solo modificables por Admin)</p>
+        </div>
+
+        <form class="panel-box settings-form" onsubmit="guardarAjustes(event)">
+          <div class="form-group">
+            <label for="cfgServerIp">Dirección IP del Servidor Central CCR</label>
+            <input type="text" id="cfgServerIp" required>
+          </div>
+          <div class="form-group">
+            <label for="cfgPort">Puerto de enlace remoto (TLS/SSL)</label>
+            <input type="number" id="cfgPort" required>
+          </div>
+          <div class="form-group">
+            <label for="cfgTimeout">Tiempo máximo de inactividad (minutos)</label>
+            <input type="number" id="cfgTimeout" required>
+          </div>
+          <div class="form-group checkbox-row">
+            <input type="checkbox" id="cfg2FA">
+            <label for="cfg2FA">Exigir doble autenticación antes de tomar control remoto</label>
+          </div>
+          <div class="form-group checkbox-row">
+            <input type="checkbox" id="cfgAutoLog">
+            <label for="cfgAutoLog">Registrar automáticamente cada conexión en la bitácora</label>
+          </div>
+          <p id="settingsSavedMsg" class="success-msg"></p>
+          <button type="submit" class="btn-primary admin-only">Guardar Configuración</button>
+        </form>
+      </section>
+
+    </main>
+
+    <footer class="app-footer-bar">
+      <span>CCR · Control de Cómputo Remoto</span>
+      <div class="app-footer-links">
+        <button type="button" class="legal-link-btn" onclick="abrirModalInfo('about')">Acerca de / Ayuda</button>
+        <button type="button" class="legal-link-btn" onclick="abrirModalInfo('privacy')">Política de Privacidad</button>
+        <button type="button" class="legal-link-btn" onclick="abrirModalInfo('terms')">Términos y Condiciones</button>
+        <span id="appTranslateStatus" class="translate-status-badge"></span>
+      </div>
+    </footer>
+  </div>
+
+  <div id="modalEquipo" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3>Registrar Nuevo Equipo</h3>
+      <form onsubmit="guardarNuevoEquipo(event)">
+        <div class="form-group">
+          <label>Nombre del equipo</label>
+          <input type="text" id="eqNombre" required>
+        </div>
+        <div class="form-group">
+          <label>Dirección IP (Asignada desde Ajustes)</label>
+          <input type="text" id="eqIp" readonly>
+        </div>
+        <div class="form-group">
+          <label>Sistema Operativo</label>
+          <select id="eqSo">
+            <option value="Windows 11 Pro">Windows 11 Pro</option>
+            <option value="Windows Server 2022">Windows Server 2022</option>
+            <option value="Ubuntu Linux 24.04">Ubuntu Linux 24.04</option>
+            <option value="Debian 12">Debian 12</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-outline" onclick="cerrarModales()">Cancelar</button>
+          <button type="submit" class="btn-primary">Guardar Equipo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modalEstadoEquipo" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3>Cambiar estado del equipo</h3>
+      <form onsubmit="confirmarCambioEstado(event)">
+        <p id="estadoEquipoInfo" class="subtitle" style="margin-bottom: 14px;"></p>
+        <input type="hidden" id="estadoEquipoId">
+        <div class="form-group">
+          <label for="nuevoEstadoSelect">Estado de la computadora</label>
+          <select id="nuevoEstadoSelect" required>
+            <option value="En línea">En línea</option>
+            <option value="En sesión">En sesión</option>
+            <option value="Mantenimiento">Mantenimiento</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-outline" onclick="cerrarModales()">Cancelar</button>
+          <button type="submit" class="btn-primary">Guardar estado</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modalSesion" class="modal-backdrop hidden">
+    <div class="modal-card cine-modal-card">
+      <h3>Seleccionar Estación / PC</h3>
+      <form onsubmit="iniciarNuevaSesion(event)">
+        <div class="cine-layout">
+          <div class="cine-stage">
+            <div class="cine-screen">Servidor / Consola Central CCR</div>
+            <div id="seatMapGrid" class="cine-rows"></div>
+            <div class="cine-legend">
+              <span><i class="seat-box available" style="width:16px;height:16px;"></i> <span>Disponible</span></span>
+              <span><i class="seat-box selected" style="width:16px;height:16px;"></i> <span>Elegida</span></span>
+              <span><i class="seat-box occupied" style="padding:0 5px;height:16px;font-size:10px;">[USO]</i> <span>En uso</span></span>
+              <span class="admin-only"><i class="seat-box maintenance" style="padding:0 5px;height:16px;font-size:10px;">[MANT]</i> <span>Mantenimiento</span></span>
+            </div>
+          </div>
+
+          <div class="cine-summary-box">
+            <h4 style="margin-bottom:8px;">Resumen de asignación</h4>
+            <div class="cine-summary-item">
+              <span>Usuario:</span>
+              <strong id="cineUserName">—</strong>
+            </div>
+            <div class="cine-summary-item">
+              <span>Equipo elegido:</span>
+              <strong id="selectedSeatInfo">Ninguna</strong>
+            </div>
+            <input type="hidden" id="sesEquipoSelect" required>
+
+            <div class="form-group" style="margin-top:12px;">
+              <label>Motivo de uso</label>
+              <select id="sesMotivo" required>
+                <option value="Para clase">Para clase</option>
+                <option value="Para hacer proyecto">Para hacer proyecto</option>
+                <option value="Tarea">Tarea</option>
+                <option value="Solo uso libre">Solo uso libre</option>
+              </select>
+            </div>
+
+            <div id="seatSelectError" class="seat-alert-banner hidden"></div>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-outline" onclick="cerrarModales()">Cancelar</button>
+          <button type="submit" class="btn-primary">Confirmar PC</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modalSinDisponibilidad" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3>Computadoras ocupadas</h3>
+      <p class="subtitle">POR EL MOMENTO TODAS ESTAN OCUPADAS FAVOR DE ESPERAR UN MOMENTO</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-outline" onclick="cerrarModales()">Cerrar</button>
+        <button type="button" class="btn-primary" onclick="abrirModalListaEspera()">Entrar a lista de espera</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modalListaEspera" class="modal-backdrop hidden">
+    <div class="modal-card waitlist-modal-card">
+      <h3>Lista de espera</h3>
+      <p id="waitlistStatus" class="subtitle"></p>
+      <ol id="waitlistEntries" class="waitlist-entries"></ol>
+      <p id="waitlistError" class="error-msg hidden"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn-outline" onclick="cerrarModales()">Cerrar</button>
+        <button type="button" class="btn-outline" onclick="actualizarListaEspera()">Actualizar</button>
+        <button id="waitlistJoinButton" type="button" class="btn-primary" onclick="unirseListaEspera()">Unirme a la lista</button>
+        <button id="waitlistLeaveButton" type="button" class="btn-outline hidden" onclick="salirListaEspera()">Salir de la lista</button>
+        <button id="waitlistChooseButton" type="button" class="btn-primary hidden" onclick="elegirPCDesdeLista()">Elegir computadora</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modalCliente" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3>Registrar Nuevo Cliente</h3>
+      <form onsubmit="guardarNuevoCliente(event)">
+        <div class="form-group">
+          <label>Razón Social / Empresa</label>
+          <input type="text" id="cliEmpresa" required>
+        </div>
+        <div class="form-group">
+          <label>Contacto principal</label>
+          <input type="text" id="cliContacto" required>
+        </div>
+        <div class="form-group">
+          <label>Plan de soporte</label>
+          <select id="cliPlan">
+            <option value="Póliza PyME 24/7">Póliza PyME 24/7</option>
+            <option value="Soporte Empresarial Dedicado">Soporte Empresarial Dedicado</option>
+            <option value="Mantenimiento Preventivo">Mantenimiento Preventivo</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-outline" onclick="cerrarModales()">Cancelar</button>
+          <button type="submit" class="btn-primary">Registrar Cliente</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modalInfo" class="modal-backdrop hidden">
+    <div class="modal-card info-modal-card">
+      <h3 id="infoModalTitle">Información</h3>
+      <div id="infoModalBody" class="info-modal-body"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-primary" onclick="cerrarModales()">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = "http://localhost:3000/api";
+    const TRANSLATE_URL = `${API_URL}/translate`;
+    const BASE_LANG = "es";
+
+    let currentUser = null;
+    let stateData = { nodos: [], sesiones: [], clientes: [], bitacora: [], ajustes: {} };
+    let activeInfoTab = null;
+
+    const memoryCache = {};
+    const baseSnapshots = new WeakMap();
+    let translateDebounceTimer = null;
+
+    function alternarVisibilidadPassword(inputId, btn) {
+      const input = document.getElementById(inputId);
+      if (!input) return;
+
+      const mostrar = input.type === "password";
+      input.type = mostrar ? "text" : "password";
+
+      btn.innerHTML = mostrar
+        ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+             <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+             <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+             <line x1="1" y1="1" x2="23" y2="23"></line>
+           </svg>`
+        : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+             <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+             <circle cx="12" cy="12" r="3"></circle>
+           </svg>`;
+    }
+
+    function setTranslateStatus(msg) {
+      ["authTranslateStatus", "appTranslateStatus"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = msg || "";
+      });
+    }
+
+    function getCacheKey(lang) {
+      return `ccr_auto_i18n_v2_${lang}`;
+    }
+
+    function readLangCache(lang) {
+      if (memoryCache[lang]) return memoryCache[lang];
+      try {
+        const raw = localStorage.getItem(getCacheKey(lang));
+        memoryCache[lang] = raw ? JSON.parse(raw) : {};
+      } catch {
+        memoryCache[lang] = {};
+      }
+      return memoryCache[lang];
+    }
+
+    function writeLangCache(lang, dict) {
+      memoryCache[lang] = dict;
+      try {
+        localStorage.setItem(getCacheKey(lang), JSON.stringify(dict));
+      } catch {}
+    }
+
+    function shouldSkipText(text) {
+      const clean = text.trim();
+      if (!clean) return true;
+      if (/^[0-9$.,:%·+\-—/()[\]\s]+$/.test(clean)) return true;
+      if (/^CCR-[A-Z0-9-]+$/i.test(clean)) return true;
+      if (/^\d{1,3}(\.\d{1,3}){3}/.test(clean)) return true;
+      return false;
+    }
+
+    function snapshotBaseTexts(root = document.body) {
+      if (!root) return;
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      let node;
+      while ((node = walker.nextNode())) {
+        const parent = node.parentElement;
+        if (!parent) continue;
+        const tag = parent.tagName;
+        if (tag === "SCRIPT" || tag === "STYLE" || tag === "CODE" || tag === "TEXTAREA" || tag === "OPTION") continue;
+        if (shouldSkipText(node.nodeValue)) continue;
+        if (!baseSnapshots.has(node)) {
+          baseSnapshots.set(node, node.nodeValue);
+        }
+      }
+
+      root.querySelectorAll("[placeholder]").forEach(el => {
+        if (!el.dataset.basePlaceholder) {
+          el.dataset.basePlaceholder = el.getAttribute("placeholder");
+        }
+      });
+
+      root.querySelectorAll("[title]").forEach(el => {
+        if (!el.dataset.baseTitle) {
+          el.dataset.baseTitle = el.getAttribute("title");
+        }
+      });
+    }
+
+    function collectMissingTexts(lang, root = document.body) {
+      snapshotBaseTexts(root);
+      const cache = readLangCache(lang);
+      const missing = new Set();
+
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      let node;
+      while ((node = walker.nextNode())) {
+        const base = baseSnapshots.get(node);
+        if (!base) continue;
+        const clean = base.trim();
+        if (clean && !cache[clean]) {
+          missing.add(clean);
+        }
+      }
+
+      root.querySelectorAll("[placeholder]").forEach(el => {
+        const base = el.dataset.basePlaceholder;
+        if (base && !shouldSkipText(base) && !cache[base]) missing.add(base);
+      });
+
+      root.querySelectorAll("[title]").forEach(el => {
+        const base = el.dataset.baseTitle;
+        if (base && !shouldSkipText(base) && !cache[base]) missing.add(base);
+      });
+
+      return Array.from(missing);
+    }
+
+    function applyCachedTranslations(lang, root = document.body) {
+      if (lang === BASE_LANG) {
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        let node;
+        while ((node = walker.nextNode())) {
+          if (baseSnapshots.has(node)) {
+            node.nodeValue = baseSnapshots.get(node);
+          }
+        }
+        root.querySelectorAll("[placeholder]").forEach(el => {
+          if (el.dataset.basePlaceholder) el.setAttribute("placeholder", el.dataset.basePlaceholder);
+        });
+        root.querySelectorAll("[title]").forEach(el => {
+          if (el.dataset.baseTitle) el.setAttribute("title", el.dataset.baseTitle);
+        });
+        return;
+      }
+
+      const cache = readLangCache(lang);
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      let node;
+      while ((node = walker.nextNode())) {
+        const base = baseSnapshots.get(node);
+        if (!base) continue;
+        const clean = base.trim();
+        if (cache[clean]) {
+          node.nodeValue = base.replace(clean, cache[clean]);
+        }
+      }
+
+      root.querySelectorAll("[placeholder]").forEach(el => {
+        const base = el.dataset.basePlaceholder;
+        if (base && cache[base]) el.setAttribute("placeholder", cache[base]);
+      });
+
+      root.querySelectorAll("[title]").forEach(el => {
+        const base = el.dataset.baseTitle;
+        if (base && cache[base]) el.setAttribute("title", cache[base]);
+      });
+    }
+
+    async function fetchBatchTranslations(texts, lang) {
+      try {
+        const res = await fetch(TRANSLATE_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ targetLang: lang, sourceLang: BASE_LANG, texts })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data.translations) && data.translations.length === texts.length) {
+            return data.translations;
+          }
+        }
+      } catch {}
+
+      const out = [];
+      for (const item of texts) {
+        try {
+          const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(item)}&langpair=${BASE_LANG}|${encodeURIComponent(lang)}`;
+          const r = await fetch(url);
+          if (r.ok) {
+            const j = await r.json();
+            const tr = j?.responseData?.translatedText;
+            out.push(tr && !tr.toUpperCase().includes("MYMEMORY WARNING") ? tr : item);
+          } else {
+            out.push(item);
+          }
+        } catch {
+          out.push(item);
+        }
+      }
+      return out;
+    }
+
+    async function autoTranslatePage(targetLang, root = document.body) {
+      const lang = (targetLang || BASE_LANG).toLowerCase().split("-")[0];
+      applyCachedTranslations(lang, root);
+      if (lang === BASE_LANG) {
+        setTranslateStatus("");
+        return;
+      }
+
+      const missing = collectMissingTexts(lang, root);
+      if (missing.length === 0) {
+        setTranslateStatus(`Auto (${lang.toUpperCase()})`);
+        return;
+      }
+
+      setTranslateStatus(`... ${lang.toUpperCase()}`);
+      const translations = await fetchBatchTranslations(missing, lang);
+      const cache = readLangCache(lang);
+      let changed = false;
+
+      missing.forEach((orig, idx) => {
+        if (translations[idx] && translations[idx] !== orig) {
+          cache[orig] = translations[idx];
+          changed = true;
+        }
+      });
+
+      if (changed) {
+        writeLangCache(lang, cache);
+        applyCachedTranslations(lang, root);
+      }
+      setTranslateStatus(`Auto (${lang.toUpperCase()})`);
+    }
+
+    function scheduleAutoTranslate() {
+      if (currentLang === BASE_LANG) return;
+      clearTimeout(translateDebounceTimer);
+      translateDebounceTimer = setTimeout(() => {
+        autoTranslatePage(currentLang);
+      }, 120);
+    }
+
+    const TEXTS = {
+      acceptRequiredError: "Debes marcar la casilla para aceptar los Términos y Condiciones y la Política de Privacidad.",
+      adminNotice: "Modo Administrador: tienes control total para agregar, editar y eliminar registros.",
+      userNotice: "Modo Usuario: puedes elegir una PC disponible con su motivo de uso y ver equipos activos o en uso.",
+      kpiAdminTotal: "Nodos registrados",
+      kpiAdminOnline: "En línea",
+      kpiAdminSession: "En sesión remota",
+      kpiUserTotal: "PCs operativas",
+      kpiUserOnline: "Disponibles",
+      kpiUserSession: "En uso",
+      changeStatusBtn: "Cambiar estado",
+      deleteBtn: "Eliminar",
+      currentStatusText: "Estado actual",
+      noneSelected: "Ninguna",
+      selectPcFirstMsg: "Selecciona una PC disponible en el mapa antes de confirmar.",
+      noPcAvailableMsg: "No hay PCs disponibles en este momento.",
+      lightMode: "Claro",
+      darkMode: "Oscuro",
+      docs: {
+        about: {
+          title: "Acerca de CCR y Guía de Uso",
+          html: `
+            <p><strong>CCR (Control de cómputo remoto)</strong> es una plataforma de gestión de estaciones y sesiones remotas respaldada por Node.js y persistencia en <code>db.json</code>.</p>
+            <h4>Cómo elegir y usar una PC</h4>
+            <ul>
+              <li>Abre <strong>Elegir PC / Iniciar sesión</strong> desde Inicio o Sesiones.</li>
+              <li>Selecciona un asiento libre en el mapa (4 equipos por fila) y elige tu <strong>Motivo de uso</strong>.</li>
+              <li>Si todas las computadoras están ocupadas, puedes entrar a la lista de espera; el primer lugar tiene prioridad cuando se libera una PC.</li>
+              <li>Tu nombre de usuario queda ligado automáticamente a la sesión y podrás liberarla cuando termines.</li>
+            </ul>
+            <h4>Roles del sistema</h4>
+            <ul>
+              <li><strong>Usuario:</strong> consulta PCs operativas/disponibles, asigna y finaliza sus propias sesiones.</li>
+              <li><strong>Admin:</strong> gestiona inventario, cambia estados (En línea, En sesión, Mantenimiento), administra clientes, revisa bitácoras/CSV y ajusta el servidor.</li>
+            </ul>
+          `
+        },
+        privacy: {
+          title: "Política de Privacidad",
+          html: `
+            <p>En <strong>CCR</strong> respetamos la privacidad de los datos operativos y de sesión registrados dentro de la plataforma.</p>
+            <h4>Datos que se registran</h4>
+            <ul>
+              <li><strong>Cuenta y sesión:</strong> nombre, correo, rol y la marca de aceptación única de políticas al registrarse para identificar quién inicia o cierra una asignación de equipo.</li>
+              <li><strong>Bitácora técnica:</strong> folios, fecha/hora, equipo, motivo declarado y resultado de operación para auditoría y control del laboratorio o soporte.</li>
+              <li><strong>Preferencias locales:</strong> el idioma y el tema (claro u oscuro) se guardan en <code>localStorage</code> del navegador.</li>
+            </ul>
+            <p>Los datos del entorno se almacenan en el servidor configurado y no se venden ni se comparten con terceros externos no autorizados.</p>
+          `
+        },
+        terms: {
+          title: "Términos y Condiciones de Uso",
+          html: `
+            <p>Al registrarte y utilizar <strong>CCR (Control de cómputo remoto)</strong> aceptas una sola vez estas condiciones para hacer un uso responsable y autorizado de las estaciones y recursos asignados.</p>
+            <h4>Reglas de operación</h4>
+            <ul>
+              <li>Selecciona únicamente equipos disponibles y declara un motivo de uso real.</li>
+              <li>Libera tu sesión al terminar para no bloquear estaciones a otros usuarios.</li>
+              <li>Queda prohibido intentar eludir controles de rol, alterar registros indebidamente o usar los equipos para actividades no autorizadas.</li>
+              <li>Los administradores pueden poner equipos en <strong>Mantenimiento</strong> o cerrar sesiones cuando lo requiera la operación.</li>
+            </ul>
+          `
+        }
+      }
+    };
+
+    let currentLang = localStorage.getItem("ccr_lang") || BASE_LANG;
+    let currentTheme = localStorage.getItem("ccr_theme") || "dark";
+
+    function ensureLangOption(lang) {
+      if (!lang || lang === BASE_LANG) return;
+      ["langSelect", "authLangSelect"].forEach(id => {
+        const sel = document.getElementById(id);
+        if (!sel) return;
+        const exists = Array.from(sel.options).some(o => o.value.toLowerCase() === lang);
+        if (!exists) {
+          const opt = document.createElement("option");
+          opt.value = lang;
+          opt.textContent = lang.toUpperCase();
+          sel.appendChild(opt);
+        }
+      });
+    }
+
+    function aplicarTema(tema) {
+      currentTheme = tema;
+      localStorage.setItem("ccr_theme", tema);
+      document.body.classList.toggle("light-theme", tema === "light");
+      document.querySelectorAll(".theme-toggle-btn").forEach(btn => {
+        btn.textContent = tema === "light" ? TEXTS.darkMode : TEXTS.lightMode;
+      });
+      scheduleAutoTranslate();
+    }
+
+    function alternarTema() {
+      aplicarTema(currentTheme === "dark" ? "light" : "dark");
+    }
+
+    async function cambiarIdioma(lang) {
+      currentLang = (lang || BASE_LANG).toLowerCase().split("-")[0];
+      localStorage.setItem("ccr_lang", currentLang);
+      ensureLangOption(currentLang);
+      ["langSelect", "authLangSelect"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = currentLang;
+      });
+      document.documentElement.lang = currentLang;
+      aplicarTema(currentTheme);
+      if (activeInfoTab) renderModalInfoContenido(activeInfoTab);
+      if (currentUser) renderTodo();
+      await autoTranslatePage(currentLang);
+    }
+
+    function renderModalInfoContenido(tipo) {
+      const doc = (TEXTS.docs && TEXTS.docs[tipo]) ? TEXTS.docs[tipo] : TEXTS.docs.about;
+      document.getElementById("infoModalTitle").textContent = doc.title;
+      document.getElementById("infoModalBody").innerHTML = doc.html;
+      scheduleAutoTranslate();
+    }
+
+    function abrirModalInfo(tipo) {
+      activeInfoTab = tipo;
+      renderModalInfoContenido(tipo);
+      document.getElementById("modalInfo").classList.remove("hidden");
+    }
+
+    function getHeaders() {
+      return {
+        "Content-Type": "application/json",
+        "x-user-role": currentUser ? currentUser.rol : "user",
+        "x-user-id": currentUser ? currentUser.id : ""
+      };
+    }
+
+    function cambiarModoAuth(modo) {
+      document.getElementById("loginError").textContent = "";
+      document.getElementById("regMsg").textContent = "";
+      document.getElementById("tabLogin").classList.toggle("active", modo === "login");
+      document.getElementById("tabRegister").classList.toggle("active", modo === "register");
+      document.getElementById("loginForm").classList.toggle("hidden", modo !== "login");
+      document.getElementById("registerForm").classList.toggle("hidden", modo !== "register");
+      scheduleAutoTranslate();
+    }
+
+    async function procesarLogin(e) {
+      e.preventDefault();
+      document.getElementById("loginError").textContent = "";
+      const email = document.getElementById("loginEmail").value.trim();
+      const pass = document.getElementById("loginPass").value;
+
+      try {
+        const res = await fetch(`${API_URL}/auth/login`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, pass })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          document.getElementById("loginError").textContent = data.error || "Error al iniciar sesión.";
+          scheduleAutoTranslate();
+          return;
+        }
+        localStorage.setItem("ccr_session", JSON.stringify(data));
+        await entrarAlSistema(data);
+      } catch {
+        document.getElementById("loginError").textContent = "No se pudo conectar con el servidor Node.js (puerto 3000).";
+        scheduleAutoTranslate();
+      }
+    }
+
+    async function procesarRegistro(e) {
+      e.preventDefault();
+      const msgEl = document.getElementById("regMsg");
+      msgEl.textContent = "";
+
+      const nombre = document.getElementById("regName").value.trim();
+      const email = document.getElementById("regEmail").value.trim();
+      const pass = document.getElementById("regPass").value;
+      const acceptedLegal = document.getElementById("regAcceptLegal").checked;
+
+      if (!acceptedLegal) {
+        msgEl.textContent = TEXTS.acceptRequiredError;
+        scheduleAutoTranslate();
+        return;
+      }
+
+      const res = await fetch(`${API_URL}/auth/register`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ nombre, email, pass, acceptedLegal })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        msgEl.textContent = data.error || "No se pudo registrar.";
+        scheduleAutoTranslate();
+        return;
+      }
+      localStorage.setItem("ccr_session", JSON.stringify(data));
+      await entrarAlSistema(data);
+    }
+
+    async function entrarAlSistema(user) {
+      currentUser = user;
+      document.getElementById("authScreen").classList.add("hidden");
+      document.getElementById("appScreen").classList.remove("hidden");
+      document.getElementById("userWelcome").textContent = `${user.nombre} · ${user.email}`;
+
+      const badge = document.getElementById("roleBadge");
+      const isAdmin = user.rol === "admin";
+      badge.textContent = isAdmin ? "ADMIN" : "USUARIO";
+      document.getElementById("roleNotice").textContent = isAdmin ? TEXTS.adminNotice : TEXTS.userNotice;
+
+      document.querySelectorAll(".admin-only").forEach(el => {
+        el.classList.toggle("hidden", !isAdmin);
+        el.style.display = isAdmin ? "" : "none";
+      });
+
+      const vistaActiva = document.querySelector(".view-section:not(.hidden)");
+      if (!isAdmin && vistaActiva && vistaActiva.classList.contains("admin-only")) {
+        const primerBtn = document.querySelector('.menu-btn[data-view="inicio"]');
+        cambiarVista("inicio", primerBtn);
+        return;
+      }
+
+      await cargarEstadoDesdeServidor();
+    }
+
+    function cerrarSesion() {
+      currentUser = null;
+      localStorage.removeItem("ccr_session");
+      document.getElementById("appScreen").classList.add("hidden");
+      document.getElementById("authScreen").classList.remove("hidden");
+      document.getElementById("loginForm").reset();
+      scheduleAutoTranslate();
+    }
+
+    async function cargarEstadoDesdeServidor() {
+      const res = await fetch(`${API_URL}/state`, { headers: getHeaders() });
+      stateData = await res.json();
+      renderTodo();
+    }
+
+    function cambiarVista(vista, boton) {
+      const isAdmin = currentUser && currentUser.rol === "admin";
+      const vistasRestringidas = ["clientes", "reportes", "ajustes"];
+      if (!isAdmin && vistasRestringidas.includes(vista)) return;
+
+      document.querySelectorAll(".view-section").forEach(sec => sec.classList.add("hidden"));
+      document.getElementById(`view-${vista}`).classList.remove("hidden");
+      document.querySelectorAll(".menu-btn").forEach(btn => btn.classList.remove("active"));
+      if (boton) boton.classList.add("active");
+      cargarEstadoDesdeServidor();
+    }
+
+    function renderAnalitica() {
+      const view = document.getElementById("view-analitica");
+      if (!view) return;
+
+      const { nodos = [], sesiones = [], bitacora = [] } = stateData;
+      const duraciones = sesiones.map(s => Number(s.segundos) || 0);
+      const totalSesiones = duraciones.length;
+
+      const media = totalSesiones > 0
+        ? duraciones.reduce((acc, v) => acc + v, 0) / totalSesiones
+        : 0;
+
+      const varianza = totalSesiones > 0
+        ? duraciones.reduce((acc, v) => acc + Math.pow(v - media, 2), 0) / totalSesiones
+        : 0;
+
+      const desv = Math.sqrt(varianza);
+
+      const motivosBase = ["Para clase", "Para hacer proyecto", "Tarea", "Solo uso libre"];
+      const conteoMotivos = motivosBase.map(m => {
+        const enSesiones = sesiones.filter(s => s.motivo === m).length;
+        const enBitacora = bitacora.filter(b => (b.accion || "").includes(m)).length;
+        return enSesiones + enBitacora;
+      });
+
+      const disponibles = nodos.filter(n => n.estado === "En línea").length;
+      const enSesion = nodos.filter(n => n.estado === "En sesión").length;
+      const demandaProyectada = Math.max(
+        enSesion,
+        Math.round((enSesion * 1.25) + (bitacora.length * 0.15))
+      );
+
+      document.getElementById("m3-media").textContent = `${Math.round(media)}s`;
+      document.getElementById("m3-desv").textContent = `${Math.round(desv)}s`;
+      document.getElementById("m3-proyeccion").textContent = `${demandaProyectada} PCs`;
+      document.getElementById("m3SummaryText").textContent =
+        `Estaciones disponibles: ${disponibles} · En sesión: ${enSesion} · Registros en bitácora: ${bitacora.length}`;
+
+      const canvas = document.getElementById("m3ChartCanvas");
+      if (canvas) {
+        const ctx = canvas.getContext("2d");
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        const maxVal = Math.max(1, ...conteoMotivos);
+        const barWidth = 68;
+        const gap = 32;
+        const startX = 36;
+        const baseY = h - 34;
+        const maxBarHeight = h - 70;
+
+        ctx.font = "11px sans-serif";
+        ctx.textAlign = "center";
+
+        conteoMotivos.forEach((val, idx) => {
+          const x = startX + idx * (barWidth + gap);
+          const barH = (val / maxVal) * maxBarHeight;
+          const y = baseY - barH;
+
+          ctx.fillStyle = "#3b82f6";
+          ctx.fillRect(x, y, barWidth, barH);
+
+          ctx.fillStyle = "#94a3b8";
+          ctx.fillText(String(val), x + barWidth / 2, y - 6);
+
+          const etiquetasCortas = ["Clase", "Proyecto", "Tarea", "Libre"];
+          ctx.fillText(etiquetasCortas[idx], x + barWidth / 2, baseY + 16);
+        });
+      }
+
+      const voltaje = Math.max(1, Number(document.getElementById("f2Voltaje")?.value) || 127);
+      const pSesion = Math.max(0, Number(document.getElementById("f2PotenciaSesion")?.value) || 180);
+      const pLinea = Math.max(0, Number(document.getElementById("f2PotenciaLinea")?.value) || 65);
+
+      const potenciaTotal = (enSesion * pSesion) + (disponibles * pLinea);
+      const corrienteAmperes = potenciaTotal / voltaje;
+
+      const segundosTotales = duraciones.reduce((acc, s) => acc + s, 0);
+      const horasTotales = segundosTotales / 3600;
+      const energiaKwh = (pSesion * horasTotales) / 1000;
+
+      document.getElementById("f2-potencia").textContent = `${potenciaTotal} W`;
+      document.getElementById("f2-corriente").textContent = `${corrienteAmperes.toFixed(2)} A`;
+      document.getElementById("f2-energia").textContent = `${energiaKwh.toFixed(4)} kWh`;
+
+      const costoHora = Math.max(0, Number(document.getElementById("m4CostoHora")?.value) || 15);
+      const capMax = Math.max(1, Number(document.getElementById("m4CapacidadMax")?.value) || 10);
+
+      const pcsAsignables = Math.min(capMax, Math.max(1, disponibles + enSesion));
+      const pcsOptimas = Math.min(capMax, Math.max(enSesion, disponibles > 0 ? enSesion + 1 : enSesion));
+      const holgura = Math.max(0, capMax - pcsOptimas);
+      const costoMinimo = pcsOptimas * costoHora;
+
+      const nodosDisponibles = nodos.filter(n => n.estado === "En línea");
+      const candidatoOptimo = nodosDisponibles[0] || nodos[0] || null;
+      const etiquetaOptima = candidatoOptimo ? candidatoOptimo.id : "N/A";
+
+      document.getElementById("m4-optimo").textContent = etiquetaOptima;
+      document.getElementById("m4-costo").textContent = `$${costoMinimo.toFixed(2)}`;
+      document.getElementById("m4-holgura").textContent = `${holgura} PCs`;
+      document.getElementById("m4ProcedureBox").innerHTML = `
+        <strong>Método:</strong> Regla de asignación directa y minimización de costo operativo sujeto a capacidad (x &le; ${capMax}).<br>
+        <strong>Procedimiento:</strong> Nodos disponibles = ${disponibles}, sesiones activas = ${enSesion}, capacidad asignable = ${pcsAsignables}, estaciones seleccionadas = ${pcsOptimas}.<br>
+        <strong>Resultado:</strong> Priorizar ${etiquetaOptima} con costo base estimado de $${costoMinimo.toFixed(2)} y holgura de ${holgura} estación(es).
+      `;
+      renderMatricesMat4();
+    }
+
+    function renderMatricesMat4() {
+      const tbody = document.getElementById("matrixBodyA");
+      const resBox = document.getElementById("matrixResultBox");
+      if (!tbody || !resBox) return;
+
+      const { nodos = [], sesiones = [] } = stateData;
+      const pSesion = Math.max(0, Number(document.getElementById("f2PotenciaSesion")?.value) || 180);
+      const pLinea = Math.max(0, Number(document.getElementById("f2PotenciaLinea")?.value) || 65);
+      const costoHora = Math.max(0, Number(document.getElementById("m4CostoHora")?.value) || 15);
+
+      const filas = nodos.slice(0, 6).map(n => {
+        const enLinea = n.estado === "En línea" ? 1 : 0;
+        const enSes = n.estado === "En sesión" ? 1 : 0;
+        const sesActiva = sesiones.some(s => s.equipoId === n.id);
+        const activeCount = enSes || sesActiva ? 1 : 0;
+        const potencia = activeCount ? pSesion : (enLinea ? pLinea : 0);
+        const costo = activeCount ? costoHora : 0;
+        return {
+          id: n.id,
+          vals: [enLinea, activeCount, potencia, costo]
+        };
+      });
+
+      if (filas.length === 0) {
+        filas.push({ id: "BASE-1", vals: [1, 0, pLinea, 0] });
+        filas.push({ id: "BASE-2", vals: [0, 1, pSesion, costoHora] });
+      }
+
+      const m = filas.length;
+      const nCols = 4;
+      document.getElementById("mat-dim").textContent = `${m}x${nCols}`;
+
+      tbody.innerHTML = filas.map(f => `
+        <tr>
+          <td><strong>${f.id}</strong></td>
+          <td>${f.vals[0]}</td>
+          <td>${f.vals[1]}</td>
+          <td>${f.vals[2]}</td>
+          <td>${f.vals[3].toFixed(2)}</td>
+        </tr>
+      `).join("");
+
+      const sizeSq = Math.min(m, nCols);
+      let traza = 0;
+      for (let i = 0; i < sizeSq; i++) {
+        traza += filas[i].vals[i];
+      }
+      document.getElementById("mat-traza").textContent = String(traza);
+
+      let det2x2 = 0;
+      if (filas.length >= 2) {
+        const a11 = filas[0].vals[1];
+        const a12 = filas[0].vals[2];
+        const a21 = filas[1].vals[1];
+        const a22 = filas[1].vals[2];
+        det2x2 = (a11 * a22) - (a12 * a21);
+      }
+      document.getElementById("mat-det").textContent = det2x2.toFixed(2);
+
+      const vecX = [1, 1, 0.001, 1];
+      const prodAx = filas.map(f => ({
+        id: f.id,
+        total: f.vals.reduce((sum, val, idx) => sum + val * vecX[idx], 0)
+      }));
+
+      const transpuesta = Array.from({ length: nCols }, (_, colIdx) =>
+        filas.map(f => f.vals[colIdx])
+      );
+
+      const etiquetasTranspuesta = ["En línea", "En sesión", "Potencia (W)", "Costo ($/h)"];
+      resBox.innerHTML = `
+        <section class="matrix-result-section">
+          <strong>Vector resultado y = A · x</strong>
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead><tr><th>Nodo</th><th>Resultado</th></tr></thead>
+              <tbody>
+                ${prodAx.map(item => `<tr><td><strong>${item.id}</strong></td><td>${item.total.toFixed(3)}</td></tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section class="matrix-result-section">
+          <strong>Matriz transpuesta Aᵀ (${nCols}x${m})</strong>
+          <div class="table-wrapper matrix-transpose-wrapper">
+            <table class="data-table matrix-transpose-table">
+              <thead>
+                <tr><th>Variable</th>${filas.map(f => `<th>${f.id}</th>`).join("")}</tr>
+              </thead>
+              <tbody>
+                ${transpuesta.map((row, rowIdx) => `
+                  <tr>
+                    <th>${etiquetasTranspuesta[rowIdx]}</th>
+                    ${row.map(value => `<td>${value}</td>`).join("")}
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderTodo() {
+      const { nodos, sesiones, clientes, bitacora, ajustes } = stateData;
+      const isAdmin = currentUser && currentUser.rol === "admin";
+
+      document.getElementById("roleNotice").textContent = isAdmin ? TEXTS.adminNotice : TEXTS.userNotice;
+
+      const disponibles = nodos.filter(n => n.estado === "En línea").length;
+      const enUso = nodos.filter(n => n.estado === "En sesión").length;
+      const mantenimiento = nodos.filter(n => n.estado === "Mantenimiento").length;
+
+      if (isAdmin) {
+        document.getElementById("kpi-total").textContent = nodos.length;
+        document.getElementById("kpi-label-total").textContent = TEXTS.kpiAdminTotal;
+        document.getElementById("kpi-online").textContent = disponibles;
+        document.getElementById("kpi-label-online").textContent = TEXTS.kpiAdminOnline;
+        document.getElementById("kpi-session").textContent = enUso;
+        document.getElementById("kpi-label-session").textContent = TEXTS.kpiAdminSession;
+        document.getElementById("kpi-maint").textContent = mantenimiento;
+      } else {
+        document.getElementById("kpi-total").textContent = disponibles + enUso;
+        document.getElementById("kpi-label-total").textContent = TEXTS.kpiUserTotal;
+        document.getElementById("kpi-online").textContent = disponibles;
+        document.getElementById("kpi-label-online").textContent = TEXTS.kpiUserOnline;
+        document.getElementById("kpi-session").textContent = enUso;
+        document.getElementById("kpi-label-session").textContent = TEXTS.kpiUserSession;
+      }
+
+      document.getElementById("recentActivityList").innerHTML = bitacora.slice(0, 4).map(item => `
+        <div class="activity-item">
+          <div>
+            <strong>${item.equipo} · ${item.accion}</strong>
+            <span>${item.fecha} · ${item.tecnico}</span>
+          </div>
+          <span class="state-pill ${item.resultado === 'Completado' ? 'badge-green' : 'badge-amber'}">${item.resultado}</span>
+        </div>
+      `).join("");
+
+      renderEquipos();
+
+      document.getElementById("activeSessionsList").innerHTML = sesiones.length === 0
+        ? `<div class="panel-box"><p class="subtitle">No hay sesiones remotas activas.</p></div>`
+        : sesiones.map(ses => {
+            const min = String(Math.floor(ses.segundos / 60)).padStart(2, "0");
+            const seg = String(ses.segundos % 60).padStart(2, "0");
+            const responsable = ses.usuario || "Usuario CCR";
+            const puedeCerrar = isAdmin || (currentUser && currentUser.nombre === responsable);
+            return `
+              <div class="device-card">
+                <div class="device-info">
+                  <div class="device-code">${ses.idSes}</div>
+                  <div>
+                    <h4>${ses.equipoNombre} (${ses.equipoId})</h4>
+                    <p>Usuario: <strong>${responsable}</strong> · Motivo: <strong>${ses.motivo}</strong> · Duración: <strong>${min}:${seg}</strong></p>
+                  </div>
+                </div>
+                <div class="device-actions">
+                  <span class="state-pill badge-amber">Activa</span>
+                  ${puedeCerrar ? `<button class="btn-danger" onclick="finalizarSesion('${ses.idSes}')">Finalizar sesión</button>` : ""}
+                </div>
+              </div>
+            `;
+          }).join("");
+
+      document.getElementById("clientsList").innerHTML = clientes.length === 0
+        ? `<div class="panel-box"><p class="subtitle">No hay clientes registrados.</p></div>`
+        : clientes.map(cli => `
+          <div class="device-card">
+            <div class="device-info">
+              <div class="device-code">${cli.id}</div>
+              <div>
+                <h4>${cli.empresa}</h4>
+                <p>Contacto: ${cli.contacto} · ${cli.plan}</p>
+              </div>
+            </div>
+            <div class="device-actions">
+              <span class="state-pill badge-green">${cli.equipos} equipos</span>
+              ${isAdmin ? `<button class="btn-danger" onclick="eliminarCliente('${cli.id}', '${cli.empresa}')">Eliminar</button>` : ""}
+            </div>
+          </div>
+        `).join("");
+
+      document.getElementById("reportsTableBody").innerHTML = bitacora.map(rep => `
+        <tr>
+          <td><strong>${rep.folio}</strong></td>
+          <td>${rep.fecha}</td>
+          <td>${rep.equipo}</td>
+          <td>${rep.accion}</td>
+          <td>${rep.tecnico}</td>
+          <td><span class="state-pill ${rep.resultado === 'Completado' ? 'badge-green' : 'badge-amber'}">${rep.resultado}</span></td>
+          ${isAdmin ? `<td><button class="btn-danger" onclick="eliminarReporte('${rep.folio}')">Eliminar</button></td>` : ""}
+        </tr>
+      `).join("");
+
+      if (ajustes) {
+        document.getElementById("cfgServerIp").value = ajustes.serverIp || "";
+        document.getElementById("cfgPort").value = ajustes.port || 8443;
+        document.getElementById("cfgTimeout").value = ajustes.timeout || 30;
+        document.getElementById("cfg2FA").checked = Boolean(ajustes.require2FA);
+        document.getElementById("cfgAutoLog").checked = Boolean(ajustes.autoLog);
+        document.querySelectorAll("#view-ajustes input").forEach(inp => inp.disabled = !isAdmin);
+      }
+
+      renderAnalitica();
+      scheduleAutoTranslate();
+    }
+
+    function renderEquipos() {
+      const lista = document.getElementById("deviceList");
+      const texto = document.getElementById("searchInput").value.toLowerCase();
+      const filtro = document.getElementById("statusFilter").value;
+      const isAdmin = currentUser && currentUser.rol === "admin";
+
+      const filtrados = stateData.nodos.filter(nodo => {
+        if (!isAdmin && nodo.estado === "Mantenimiento") return false;
+        const coincideTexto =
+          nodo.nombre.toLowerCase().includes(texto) ||
+          nodo.id.toLowerCase().includes(texto) ||
+          nodo.cliente.toLowerCase().includes(texto) ||
+          nodo.ip.toLowerCase().includes(texto);
+        const coincideEstado = filtro === "Todos" || nodo.estado === filtro;
+        return coincideTexto && coincideEstado;
+      });
+
+      if (filtrados.length === 0) {
+        lista.innerHTML = `<div class="panel-box"><p class="subtitle">No se encontraron equipos con ese criterio.</p></div>`;
+        scheduleAutoTranslate();
+        return;
+      }
+
+      lista.innerHTML = filtrados.map(nodo => {
+        const claseBadge = nodo.estado === "En línea" ? "badge-green" : nodo.estado === "En sesión" ? "badge-amber" : "badge-red";
+        const nombreSeguro = nodo.nombre.replace(/'/g, "\\'");
+        return `
+          <div class="device-card">
+            <div class="device-info">
+              <div class="device-code">${nodo.id}</div>
+              <div>
+                <h4>${nodo.nombre}</h4>
+                <p>${nodo.cliente} · IP: ${nodo.ip} · ${nodo.so}</p>
+              </div>
+            </div>
+            <div class="device-actions">
+              <span class="state-pill ${claseBadge}">${nodo.estado}</span>
+              ${isAdmin ? `
+                <button class="btn-outline" onclick="abrirModalEstadoEquipo('${nodo.id}', '${nombreSeguro}', '${nodo.estado}')">${TEXTS.changeStatusBtn}</button>
+                <button class="btn-danger" onclick="eliminarEquipo('${nodo.id}', '${nombreSeguro}')">${TEXTS.deleteBtn}</button>
+              ` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      scheduleAutoTranslate();
+    }
+
+    function abrirModalEstadoEquipo(id, nombre, estadoActual) {
+      document.getElementById("estadoEquipoId").value = id;
+      document.getElementById("estadoEquipoInfo").textContent = `${id} · ${nombre} (${TEXTS.currentStatusText}: ${estadoActual})`;
+      document.getElementById("nuevoEstadoSelect").value = estadoActual;
+      document.getElementById("modalEstadoEquipo").classList.remove("hidden");
+      scheduleAutoTranslate();
+    }
+
+    async function confirmarCambioEstado(e) {
+      e.preventDefault();
+      const id = document.getElementById("estadoEquipoId").value;
+      const nuevoEstado = document.getElementById("nuevoEstadoSelect").value;
+      if (!id || !nuevoEstado) return;
+
+      await fetch(`${API_URL}/nodos/${id}/estado`, {
+        method: "PATCH",
+        headers: getHeaders(),
+        body: JSON.stringify({ estado: nuevoEstado, tecnico: currentUser.nombre })
+      });
+      cerrarModales();
+      await cargarEstadoDesdeServidor();
+    }
+
+    async function eliminarEquipo(id, nombre) {
+      if (!confirm(`¿Seguro que deseas eliminar el equipo ${nombre} (${id}) de forma permanente?`)) return;
+      await fetch(`${API_URL}/nodos/${id}`, {
+        method: "DELETE",
+        headers: getHeaders(),
+        body: JSON.stringify({ tecnico: currentUser.nombre })
+      });
+      await cargarEstadoDesdeServidor();
+    }
+
+    async function eliminarCliente(id, empresa) {
+      if (!confirm(`¿Seguro que deseas eliminar al cliente "${empresa}" (${id})?`)) return;
+      await fetch(`${API_URL}/clientes/${id}`, {
+        method: "DELETE",
+        headers: getHeaders(),
+        body: JSON.stringify({ tecnico: currentUser.nombre })
+      });
+      await cargarEstadoDesdeServidor();
+    }
+
+    async function eliminarReporte(folio) {
+      if (!confirm(`¿Eliminar el registro ${folio} de la bitácora?`)) return;
+      await fetch(`${API_URL}/bitacora/${folio}`, {
+        method: "DELETE",
+        headers: getHeaders()
+      });
+      await cargarEstadoDesdeServidor();
+    }
+
+    function abrirModalEquipo() {
+      const baseIp = (stateData.ajustes && stateData.ajustes.serverIp) ? stateData.ajustes.serverIp : "192.168.10.1";
+      const partes = baseIp.split(".");
+      const prefijo = partes.length === 4 ? `${partes[0]}.${partes[1]}.${partes[2]}.` : "192.168.10.";
+      let hostNum = 10 + (stateData.nodos ? stateData.nodos.length : 0);
+      while (stateData.nodos && stateData.nodos.some(n => n.ip === `${prefijo}${hostNum}`)) {
+        hostNum++;
+      }
+      document.getElementById("eqIp").value = `${prefijo}${hostNum} (Desde Ajustes)`;
+
+      document.getElementById("modalEquipo").classList.remove("hidden");
+      scheduleAutoTranslate();
+    }
+
+    function limpiarErrorAsiento() {
+      const errEl = document.getElementById("seatSelectError");
+      if (errEl) {
+        errEl.textContent = "";
+        errEl.classList.add("hidden");
+      }
+    }
+
+    function mostrarErrorAsiento(mensaje) {
+      const errEl = document.getElementById("seatSelectError");
+      if (errEl) {
+        errEl.textContent = mensaje;
+        errEl.classList.remove("hidden");
+        scheduleAutoTranslate();
+      }
+    }
+
+    function seleccionarAsientoPC(btn, id, nombre, estado) {
+      if (estado !== "En línea") return;
+      limpiarErrorAsiento();
+      document.querySelectorAll(".seat-box.selected").forEach(el => el.classList.remove("selected"));
+      btn.classList.add("selected");
+      document.getElementById("sesEquipoSelect").value = id;
+      document.getElementById("selectedSeatInfo").textContent = `${id} · ${nombre}`;
+    }
+
+    function escaparHTML(texto) {
+      return String(texto).replace(/[&<>"']/g, caracter => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[caracter]);
+    }
+
+    function renderListaEspera() {
+      const lista = stateData.listaEspera || [];
+      const userId = currentUser ? currentUser.id : "";
+      const posicion = lista.findIndex(entrada => entrada.userId === userId);
+      const unido = posicion !== -1;
+      const hayDisponibles = (stateData.nodos || []).some(nodo => nodo.estado === "En línea");
+
+      document.getElementById("waitlistStatus").textContent = unido
+        ? posicion === 0 && hayDisponibles
+          ? "Hay una computadora disponible. Es tu turno."
+          : `Tu lugar en la lista es el número ${posicion + 1}.`
+        : "Aún no estás en la lista. El orden se respeta por llegada.";
+      document.getElementById("waitlistEntries").innerHTML = lista.length
+        ? lista.map((entrada, indice) => `
+            <li>${indice + 1}. ${entrada.userId === userId ? "Tú" : escaparHTML(entrada.nombre)}</li>
+          `).join("")
+        : "<li>La lista está vacía.</li>";
+      document.getElementById("waitlistJoinButton").classList.toggle("hidden", unido || hayDisponibles);
+      document.getElementById("waitlistLeaveButton").classList.toggle("hidden", !unido);
+      document.getElementById("waitlistChooseButton").classList.toggle("hidden", !hayDisponibles || (lista.length > 0 && posicion !== 0));
+      document.getElementById("waitlistError").classList.add("hidden");
+      document.getElementById("waitlistError").textContent = "";
+    }
+
+    async function actualizarListaEspera() {
+      const respuesta = await fetch(`${API_URL}/state`, { headers: getHeaders() });
+      if (!respuesta.ok) {
+        const error = document.getElementById("waitlistError");
+        error.textContent = "No se pudo actualizar el estado de la lista.";
+        error.classList.remove("hidden");
+        return;
+      }
+
+      stateData = await respuesta.json();
+      renderListaEspera();
+      scheduleAutoTranslate();
+    }
+
+    function elegirPCDesdeLista() {
+      cerrarModales();
+      abrirModalSesion();
+    }
+
+    function abrirModalListaEspera() {
+      document.getElementById("modalSinDisponibilidad").classList.add("hidden");
+      renderListaEspera();
+      document.getElementById("modalListaEspera").classList.remove("hidden");
+      scheduleAutoTranslate();
+    }
+
+    async function unirseListaEspera() {
+      const respuesta = await fetch(`${API_URL}/lista-espera`, {
+        method: "POST",
+        headers: getHeaders(),
+        body: JSON.stringify({ nombre: currentUser.nombre })
+      });
+      const resultado = await respuesta.json();
+      if (!respuesta.ok) {
+        const error = document.getElementById("waitlistError");
+        error.textContent = resultado.error || "No se pudo agregar a la lista de espera.";
+        error.classList.remove("hidden");
+        scheduleAutoTranslate();
+        await cargarEstadoDesdeServidor();
+        return;
+      }
+
+      stateData.listaEspera = resultado.listaEspera;
+      renderListaEspera();
+      scheduleAutoTranslate();
+    }
+
+    async function salirListaEspera() {
+      const respuesta = await fetch(`${API_URL}/lista-espera`, {
+        method: "DELETE",
+        headers: getHeaders()
+      });
+      const resultado = await respuesta.json();
+      if (!respuesta.ok) {
+        const error = document.getElementById("waitlistError");
+        error.textContent = resultado.error || "No se pudo salir de la lista de espera.";
+        error.classList.remove("hidden");
+        scheduleAutoTranslate();
+        return;
+      }
+
+      stateData.listaEspera = resultado.listaEspera;
+      renderListaEspera();
+    }
+
+    async function abrirModalSesion() {
+      await cargarEstadoDesdeServidor();
+      const isAdmin = currentUser && currentUser.rol === "admin";
+      const listaParaMapa = isAdmin
+        ? stateData.nodos
+        : stateData.nodos.filter(n => n.estado !== "Mantenimiento");
+
+      const disponibles = listaParaMapa.filter(n => n.estado === "En línea");
+      limpiarErrorAsiento();
+
+      if (disponibles.length === 0) {
+        document.getElementById("modalSinDisponibilidad").classList.remove("hidden");
+        scheduleAutoTranslate();
+        return;
+      }
+
+      document.getElementById("cineUserName").textContent = currentUser ? currentUser.nombre : "Usuario CCR";
+      document.getElementById("sesEquipoSelect").value = "";
+      document.getElementById("selectedSeatInfo").textContent = TEXTS.noneSelected;
+
+      const porFila = 4;
+      const letras = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+      let htmlFilas = "";
+
+      for (let i = 0; i < listaParaMapa.length; i += porFila) {
+        const filaIdx = Math.floor(i / porFila);
+        const letraFila = letras[filaIdx] || `F${filaIdx + 1}`;
+        const chunk = listaParaMapa.slice(i, i + porFila);
+
+        const asientosHtml = chunk.map((n, idxEnFila) => {
+          const numeroAsiento = idxEnFila + 1;
+          const esLibre = n.estado === "En línea";
+          const esOcupada = n.estado === "En sesión";
+          const claseEstado = esLibre ? "available" : esOcupada ? "occupied" : "maintenance";
+          const contenido = esLibre
+            ? `${numeroAsiento}<small>${n.id.replace("CCR-", "")}</small>`
+            : esOcupada
+              ? `USO<small>${n.id.replace("CCR-", "")}</small>`
+              : `MANT<small>${n.id.replace("CCR-", "")}</small>`;
+
+          return `
+            <button
+              type="button"
+              class="seat-box ${claseEstado}"
+              title="${n.id} - ${n.nombre} (${n.estado})"
+              ${esLibre ? `onclick="seleccionarAsientoPC(this, '${n.id}', '${n.nombre.replace(/'/g, "\\'")}', '${n.estado}')"` : "disabled"}
+            >
+              ${contenido}
+            </button>
+          `;
+        }).join("");
+
+        htmlFilas += `
+          <div class="cine-row">
+            <span class="cine-row-label">${letraFila}</span>
+            <div class="cine-seats-row">${asientosHtml}</div>
+          </div>
+        `;
+      }
+
+      document.getElementById("seatMapGrid").innerHTML = htmlFilas;
+      document.querySelectorAll("#modalSesion .admin-only").forEach(el => {
+        el.style.display = isAdmin ? "" : "none";
+      });
+
+      document.getElementById("modalSesion").classList.remove("hidden");
+      scheduleAutoTranslate();
+    }
+
+    function abrirModalCliente() {
+      document.getElementById("modalCliente").classList.remove("hidden");
+      scheduleAutoTranslate();
+    }
+
+    function cerrarModales() {
+      activeInfoTab = null;
+      limpiarErrorAsiento();
+      document.querySelectorAll(".modal-backdrop").forEach(m => m.classList.add("hidden"));
+    }
+
+    async function guardarNuevoEquipo(e) {
+      e.preventDefault();
+      const usuarioActual = currentUser ? currentUser.nombre : "Usuario CCR";
+      await fetch(`${API_URL}/nodos`, {
+        method: "POST",
+        headers: getHeaders(),
+        body: JSON.stringify({
+          nombre: document.getElementById("eqNombre").value.trim(),
+          cliente: usuarioActual,
+          so: document.getElementById("eqSo").value,
+          tecnico: usuarioActual
+        })
+      });
+      e.target.reset();
+      cerrarModales();
+      await cargarEstadoDesdeServidor();
+    }
+
+    async function iniciarNuevaSesion(e) {
+      e.preventDefault();
+      const equipoId = document.getElementById("sesEquipoSelect").value;
+      if (!equipoId) {
+        mostrarErrorAsiento(TEXTS.selectPcFirstMsg);
+        return;
+      }
+      limpiarErrorAsiento();
+      const usuarioActual = currentUser ? currentUser.nombre : "Usuario CCR";
+      const respuesta = await fetch(`${API_URL}/sesiones`, {
+        method: "POST",
+        headers: getHeaders(),
+        body: JSON.stringify({
+          equipoId,
+          motivo: document.getElementById("sesMotivo").value,
+          usuario: usuarioActual,
+          tecnico: usuarioActual
+        })
+      });
+      const resultado = await respuesta.json();
+      if (!respuesta.ok) {
+        mostrarErrorAsiento(resultado.error || "No se pudo iniciar la sesión.");
+        await cargarEstadoDesdeServidor();
+        return;
+      }
+      e.target.reset();
+      cerrarModales();
+      await cargarEstadoDesdeServidor();
+    }
+
+    async function finalizarSesion(idSes) {
+      const usuarioActual = currentUser ? currentUser.nombre : "Usuario CCR";
+      await fetch(`${API_URL}/sesiones/${idSes}`, {
+        method: "DELETE",
+        headers: getHeaders(),
+        body: JSON.stringify({ usuario: usuarioActual, tecnico: usuarioActual })
+      });
+      await cargarEstadoDesdeServidor();
+    }
+
+    async function guardarNuevoCliente(e) {
+      e.preventDefault();
+      await fetch(`${API_URL}/clientes`, {
+        method: "POST",
+        headers: getHeaders(),
+        body: JSON.stringify({
+          empresa: document.getElementById("cliEmpresa").value.trim(),
+          contacto: document.getElementById("cliContacto").value.trim(),
+          plan: document.getElementById("cliPlan").value,
+          tecnico: currentUser.nombre
+        })
+      });
+      e.target.reset();
+      cerrarModales();
+      await cargarEstadoDesdeServidor();
+    }
+
+    async function guardarAjustes(e) {
+      e.preventDefault();
+      await fetch(`${API_URL}/ajustes`, {
+        method: "PUT",
+        headers: getHeaders(),
+        body: JSON.stringify({
+          serverIp: document.getElementById("cfgServerIp").value.trim(),
+          port: Number(document.getElementById("cfgPort").value),
+          timeout: Number(document.getElementById("cfgTimeout").value),
+          require2FA: document.getElementById("cfg2FA").checked,
+          autoLog: document.getElementById("cfgAutoLog").checked
+        })
+      });
+      const msg = document.getElementById("settingsSavedMsg");
+      msg.textContent = "Ajustes guardados en db.json.";
+      scheduleAutoTranslate();
+      setTimeout(() => { msg.textContent = ""; }, 3000);
+      await cargarEstadoDesdeServidor();
+    }
+
+    function exportarCSV() {
+      let csv = "Folio,Fecha,Equipo,Accion,Tecnico,Resultado\n";
+      stateData.bitacora.forEach(r => {
+        csv += `"${r.folio}","${r.fecha}","${r.equipo}","${r.accion}","${r.tecnico}","${r.resultado}"\n`;
+      });
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "reporte_ccr.csv";
+      link.click();
+    }
+
+    setInterval(() => {
+      if (stateData.sesiones && stateData.sesiones.length > 0) {
+        stateData.sesiones.forEach(s => s.segundos++);
+        if (!document.getElementById("view-sesiones").classList.contains("hidden")) {
+          renderTodo();
+        } else if (!document.getElementById("view-analitica").classList.contains("hidden")) {
+          renderAnalitica();
+          scheduleAutoTranslate();
+        }
+      }
+    }, 1000);
+
+    window.addEventListener("DOMContentLoaded", async () => {
+      snapshotBaseTexts(document.body);
+      ensureLangOption(currentLang);
+      ["langSelect", "authLangSelect"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = currentLang;
+      });
+      document.documentElement.lang = currentLang;
+      aplicarTema(currentTheme);
+
+      const saved = localStorage.getItem("ccr_session");
+      if (saved) {
+        await entrarAlSistema(JSON.parse(saved));
+      } else {
+        await autoTranslatePage(currentLang);
+      }
+    });
+  </script>
+</body>
+</html>

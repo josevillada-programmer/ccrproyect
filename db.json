@@ -1,0 +1,981 @@
+{
+  "users": [
+    {
+      "id": "USR-001",
+      "nombre": "yanpol",
+      "email": "josevillada2000jp@gmail.com",
+      "pass": "yanpol123",
+      "rol": "admin"
+    },
+    {
+      "id": "USR-002",
+      "nombre": "joss",
+      "email": "josebrawlstars06@gmail.com",
+      "pass": "joss123",
+      "rol": "user"
+    },
+    {
+      "id": "USR-003",
+      "nombre": "jose fernando",
+      "email": "joseevt2000@gmail.com",
+      "pass": "jose123",
+      "rol": "user"
+    },
+    {
+      "id": "USR-004",
+      "nombre": "clippytepapeaXD",
+      "email": "tengoganasdecafe@hotmail.com",
+      "pass": "clippy123",
+      "rol": "user"
+    },
+    {
+      "id": "USR-005",
+      "nombre": "Zaid_Varu",
+      "email": "zaid25ruiz@gmail.com",
+      "pass": "varu1603",
+      "rol": "admin"
+    },
+    {
+      "id": "USR-006",
+      "nombre": "ian trejo",
+      "email": "iantrejo@gmail.com",
+      "pass": "ian123",
+      "rol": "user"
+    },
+    {
+      "id": "USR-007",
+      "nombre": "luis vazquez",
+      "email": "luisvazquez@gmail.com",
+      "pass": "luis123",
+      "rol": "user"
+    },
+    {
+      "id": "USR-008",
+      "nombre": "Rosalba",
+      "email": "rosalba.chavez@umb.mx",
+      "pass": "Pollitos22@",
+      "rol": "user",
+      "acceptedLegal": true,
+      "acceptedLegalAt": "2026-12-07T15:19:38.939Z"
+    },
+    {
+      "id": "USR-009",
+      "nombre": "daniel antolin",
+      "email": "messi2345@gmail.com",
+      "pass": "ivanmiputa",
+      "rol": "user",
+      "acceptedLegal": true,
+      "acceptedLegalAt": "2026-12-07T16:12:14.207Z"
+    },
+    {
+      "id": "USR-010",
+      "nombre": "Luis Hernández",
+      "email": "luishernandez@gmail.com",
+      "pass": "luishernandez",
+      "rol": "user",
+      "acceptedLegal": true,
+      "acceptedLegalAt": "2026-12-08T19:40:58.148Z"
+    }
+  ],
+  "nodos": [
+    {
+      "id": "CCR-001",
+      "nombre": "Lab PC 1",
+      "cliente": "Administrador CCR",
+      "ip": "192.168.10.10",
+      "so": "Windows 11 Pro",
+      "estado": "En línea"
+    },
+    {
+      "id": "CCR-002",
+      "nombre": "Lab PC 2",
+      "cliente": "Administrador CCR",
+      "ip": "192.168.10.11",
+      "so": "Windows 11 Pro",
+      "estado": "En línea"
+    },
+    {
+      "id": "CCR-003",
+      "nombre": "Lab PC 3",
+      "cliente": "Administrador CCR",
+      "ip": "192.168.10.12",
+      "so": "Windows 11 Pro",
+      "estado": "En línea"
+    },
+    {
+      "id": "CCR-004",
+      "nombre": "Lab PC 4",
+      "cliente": "Administrador CCR",
+      "ip": "192.168.10.13",
+      "so": "Windows 11 Pro",
+      "estado": "En línea"
+    },
+    {
+      "id": "CCR-005",
+      "nombre": "Lab PC 5",
+      "cliente": "Administrador CCR",
+      "ip": "192.168.10.14",
+      "so": "Windows 11 Pro",
+      "estado": "En línea"
+    },
+    {
+      "id": "CCR-006",
+      "nombre": "Lab PC 6",
+      "cliente": "Administrador CCR",
+      "ip": "192.168.10.15",
+      "so": "Windows 11 Pro",
+      "estado": "En línea"
+    },
+    {
+      "id": "CCR-007",
+      "nombre": "Lab PC 7",
+      "cliente": "Administrador CCR",
+      "ip": "192.168.10.16",
+      "so": "Windows 11 Pro",
+      "estado": "En línea"
+    },
+    {
+      "id": "CCR-008",
+      "nombre": "Lab PC 8",
+      "cliente": "Administrador CCR",
+      "ip": "192.168.10.17",
+      "so": "Windows 11 Pro",
+      "estado": "En línea"
+    },
+    {
+      "id": "CCR-009",
+      "nombre": "Lab PC 9",
+      "cliente": "Administrador CCR",
+      "ip": "192.168.10.18",
+      "so": "Windows 11 Pro",
+      "estado": "En línea"
+    },
+    {
+      "id": "CCR-010",
+      "nombre": "Lab PC 10",
+      "cliente": "yanpol",
+      "ip": "192.168.10.19",
+      "so": "Windows 11 Pro",
+      "estado": "En línea"
+    },
+    {
+      "id": "CCR-011",
+      "nombre": "Lab PC 11",
+      "cliente": "yanpol",
+      "ip": "192.168.10.20",
+      "so": "Windows 11 Pro",
+      "estado": "En línea"
+    },
+    {
+      "id": "CCR-012",
+      "nombre": "Lab PC 12",
+      "cliente": "yanpol",
+      "ip": "192.168.10.21",
+      "so": "Windows 11 Pro",
+      "estado": "En línea"
+    },
+    {
+      "id": "CCR-013",
+      "nombre": "Lab PC 13",
+      "cliente": "yanpol",
+      "ip": "192.168.10.22",
+      "so": "Windows 11 Pro",
+      "estado": "En línea"
+    },
+    {
+      "id": "CCR-014",
+      "nombre": "Lab PC 14",
+      "cliente": "yanpol",
+      "ip": "192.168.10.23",
+      "so": "Windows 11 Pro",
+      "estado": "En línea"
+    },
+    {
+      "id": "CCR-015",
+      "nombre": "Lab PC 15",
+      "cliente": "yanpol",
+      "ip": "192.168.10.24",
+      "so": "Windows 11 Pro",
+      "estado": "En línea"
+    },
+    {
+      "id": "CCR-016",
+      "nombre": "Lab PC 16",
+      "cliente": "yanpol",
+      "ip": "192.168.10.25",
+      "so": "Windows 11 Pro",
+      "estado": "En línea"
+    },
+    {
+      "id": "CCR-017",
+      "nombre": "Lab PC 17",
+      "cliente": "yanpol",
+      "ip": "192.168.10.26",
+      "so": "Windows 11 Pro",
+      "estado": "En línea"
+    },
+    {
+      "id": "CCR-018",
+      "nombre": "Lab PC 18",
+      "cliente": "yanpol",
+      "ip": "192.168.10.27",
+      "so": "Windows 11 Pro",
+      "estado": "En línea"
+    },
+    {
+      "id": "CCR-019",
+      "nombre": "Lab PC 19",
+      "cliente": "yanpol",
+      "ip": "192.168.10.28",
+      "so": "Windows 11 Pro",
+      "estado": "En línea"
+    },
+    {
+      "id": "CCR-020",
+      "nombre": "Lab PC 20",
+      "cliente": "yanpol",
+      "ip": "192.168.10.29",
+      "so": "Windows 11 Pro",
+      "estado": "En línea"
+    },
+    {
+      "id": "CCR-021",
+      "nombre": "Lab PC 21",
+      "cliente": "yanpol",
+      "ip": "192.168.10.30",
+      "so": "Windows 11 Pro",
+      "estado": "En línea"
+    },
+    {
+      "id": "CCR-022",
+      "nombre": "Lab PC 22",
+      "cliente": "yanpol",
+      "ip": "192.168.10.31",
+      "so": "Windows 11 Pro",
+      "estado": "En línea"
+    },
+    {
+      "id": "CCR-023",
+      "nombre": "Lab PC 23",
+      "cliente": "yanpol",
+      "ip": "192.168.10.32",
+      "so": "Windows 11 Pro",
+      "estado": "En línea"
+    },
+    {
+      "id": "CCR-024",
+      "nombre": "Lab PC 24",
+      "cliente": "yanpol",
+      "ip": "192.168.10.33",
+      "so": "Windows 11 Pro",
+      "estado": "En línea"
+    },
+    {
+      "id": "CCR-025",
+      "nombre": "Lab PC 25",
+      "cliente": "yanpol",
+      "ip": "192.168.10.34",
+      "so": "Windows 11 Pro",
+      "estado": "En línea"
+    }
+  ],
+  "sesiones": [
+    {
+      "idSes": "SES-237",
+      "equipoId": "CCR-001",
+      "equipoNombre": "Lab PC 1",
+      "motivo": "mantenimiento",
+      "segundos": 0
+    },
+    {
+      "idSes": "SES-844",
+      "equipoId": "CCR-002",
+      "equipoNombre": "Lab PC 2",
+      "motivo": "Solo uso libre",
+      "segundos": 0
+    },
+    {
+      "idSes": "SES-553",
+      "equipoId": "CCR-002",
+      "equipoNombre": "Lab PC 2",
+      "usuario": "Rosalba",
+      "motivo": "Para clase",
+      "segundos": 0
+    },
+    {
+      "idSes": "SES-643",
+      "equipoId": "CCR-010",
+      "equipoNombre": "Lab PC 10",
+      "usuario": "daniel antolin",
+      "motivo": "Solo uso libre",
+      "segundos": 0
+    },
+    {
+      "idSes": "SES-973",
+      "equipoId": "CCR-001",
+      "equipoNombre": "Lab PC 1",
+      "usuario": "yanpol",
+      "motivo": "Para hacer proyecto",
+      "segundos": 0
+    }
+  ],
+  "listaEspera": [],
+  "clientes": [
+    {
+      "id": "CLI-01",
+      "empresa": "Laboratorio de Computo de la UMB",
+      "contacto": "Mtra. Rosalba",
+      "plan": "Póliza PyME 24/7",
+      "equipos": 1
+    }
+  ],
+  "bitacora": [
+    {
+      "folio": "REP-180",
+      "fecha": "2026-12-15 18:00",
+      "equipo": "CCR-001",
+      "accion": "Cambio de estado a En línea",
+      "tecnico": "yanpol",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-179",
+      "fecha": "2026-12-15 17:56",
+      "equipo": "CCR-001",
+      "accion": "Cambio de estado a Mantenimiento",
+      "tecnico": "yanpol",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-178",
+      "fecha": "2026-12-15 17:45",
+      "equipo": "CCR-001",
+      "accion": "Cambio de estado a En línea",
+      "tecnico": "yanpol",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-177",
+      "fecha": "2026-12-15 17:45",
+      "equipo": "CCR-001",
+      "accion": "Cambio de estado a En sesión",
+      "tecnico": "yanpol",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-176",
+      "fecha": "2026-12-15 17:45",
+      "equipo": "CCR-001",
+      "accion": "Cambio de estado a Mantenimiento",
+      "tecnico": "yanpol",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-175",
+      "fecha": "2026-12-15 16:35",
+      "equipo": "CCR-001",
+      "accion": "Cambio de estado a En línea",
+      "tecnico": "yanpol",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-174",
+      "fecha": "2026-12-15 16:35",
+      "equipo": "CCR-001",
+      "accion": "Cambio de estado a Mantenimiento",
+      "tecnico": "yanpol",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-173",
+      "fecha": "2026-12-15 16:35",
+      "equipo": "CCR-001",
+      "accion": "Uso asignado (SES-973) - Motivo: Para hacer proyecto",
+      "tecnico": "yanpol",
+      "resultado": "En proceso"
+    },
+    {
+      "folio": "REP-172",
+      "fecha": "2026-12-15 16:33",
+      "equipo": "CCR-025",
+      "accion": "Alta de nuevo nodo: Lab PC 25 (192.168.10.34)",
+      "tecnico": "yanpol",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-171",
+      "fecha": "2026-12-15 16:32",
+      "equipo": "CCR-024",
+      "accion": "Alta de nuevo nodo: Lab PC 24 (192.168.10.33)",
+      "tecnico": "yanpol",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-170",
+      "fecha": "2026-12-15 16:32",
+      "equipo": "CCR-023",
+      "accion": "Alta de nuevo nodo: Lab PC 23 (192.168.10.32)",
+      "tecnico": "yanpol",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-169",
+      "fecha": "2026-12-15 16:32",
+      "equipo": "CCR-022",
+      "accion": "Alta de nuevo nodo: Lab PC 22 (192.168.10.31)",
+      "tecnico": "yanpol",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-168",
+      "fecha": "2026-12-15 16:32",
+      "equipo": "CCR-021",
+      "accion": "Alta de nuevo nodo: Lab PC 21 (192.168.10.30)",
+      "tecnico": "yanpol",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-167",
+      "fecha": "2026-12-15 16:32",
+      "equipo": "CCR-020",
+      "accion": "Alta de nuevo nodo: Lab PC 20 (192.168.10.29)",
+      "tecnico": "yanpol",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-166",
+      "fecha": "2026-12-15 16:32",
+      "equipo": "CCR-019",
+      "accion": "Alta de nuevo nodo: Lab PC 19 (192.168.10.28)",
+      "tecnico": "yanpol",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-165",
+      "fecha": "2026-12-15 16:32",
+      "equipo": "CCR-018",
+      "accion": "Alta de nuevo nodo: Lab PC 18 (192.168.10.27)",
+      "tecnico": "yanpol",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-164",
+      "fecha": "2026-12-15 16:32",
+      "equipo": "CCR-017",
+      "accion": "Alta de nuevo nodo: Lab PC 17 (192.168.10.26)",
+      "tecnico": "yanpol",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-163",
+      "fecha": "2026-12-15 16:31",
+      "equipo": "CCR-016",
+      "accion": "Alta de nuevo nodo: Lab PC 16 (192.168.10.25)",
+      "tecnico": "yanpol",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-162",
+      "fecha": "2026-12-15 16:31",
+      "equipo": "CCR-015",
+      "accion": "Alta de nuevo nodo: Lab PC 15 (192.168.10.24)",
+      "tecnico": "yanpol",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-161",
+      "fecha": "2026-12-15 16:30",
+      "equipo": "CCR-014",
+      "accion": "Alta de nuevo nodo: Lab PC 14 (192.168.10.23)",
+      "tecnico": "yanpol",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-160",
+      "fecha": "2026-12-15 16:30",
+      "equipo": "CCR-013",
+      "accion": "Alta de nuevo nodo: Lab PC 13 (192.168.10.22)",
+      "tecnico": "yanpol",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-159",
+      "fecha": "2026-12-15 16:30",
+      "equipo": "CCR-012",
+      "accion": "Alta de nuevo nodo: Lab PC 12 (192.168.10.21)",
+      "tecnico": "yanpol",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-158",
+      "fecha": "2026-12-15 16:29",
+      "equipo": "CCR-011",
+      "accion": "Alta de nuevo nodo: Lab PC 11 (192.168.10.20)",
+      "tecnico": "yanpol",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-157",
+      "fecha": "2026-12-15 16:26",
+      "equipo": "CCR-010",
+      "accion": "Cambio de estado a En línea",
+      "tecnico": "yanpol",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-156",
+      "fecha": "2026-12-15 16:25",
+      "equipo": "CCR-002",
+      "accion": "Cambio de estado a En línea",
+      "tecnico": "yanpol",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-155",
+      "fecha": "2026-12-08 19:42",
+      "equipo": "CCR-005",
+      "accion": "Sesión finalizada (Solo uso libre)",
+      "tecnico": "Luis Hernández",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-154",
+      "fecha": "2026-12-08 19:42",
+      "equipo": "CCR-005",
+      "accion": "Uso asignado (SES-677) - Motivo: Solo uso libre",
+      "tecnico": "Luis Hernández",
+      "resultado": "En proceso"
+    },
+    {
+      "folio": "REP-153",
+      "fecha": "2026-12-07 16:12",
+      "equipo": "CCR-010",
+      "accion": "Uso asignado (SES-643) - Motivo: Solo uso libre",
+      "tecnico": "daniel antolin",
+      "resultado": "En proceso"
+    },
+    {
+      "folio": "REP-152",
+      "fecha": "2026-12-07 16:10",
+      "equipo": "CCR-010",
+      "accion": "Alta de nuevo nodo: Lab PC 10 (192.168.10.19)",
+      "tecnico": "yanpol",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-151",
+      "fecha": "2026-12-07 15:20",
+      "equipo": "CCR-002",
+      "accion": "Uso asignado (SES-553) - Motivo: Para clase",
+      "tecnico": "Rosalba",
+      "resultado": "En proceso"
+    },
+    {
+      "folio": "REP-150",
+      "fecha": "2026-12-07 04:23",
+      "equipo": "CCR-009",
+      "accion": "Sesión finalizada (Para hacer proyecto)",
+      "tecnico": "joss",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-149",
+      "fecha": "2026-12-07 04:23",
+      "equipo": "CCR-009",
+      "accion": "Uso asignado (SES-901) - Motivo: Para hacer proyecto",
+      "tecnico": "joss",
+      "resultado": "En proceso"
+    },
+    {
+      "folio": "REP-148",
+      "fecha": "2026-12-07 04:22",
+      "equipo": "CCR-008",
+      "accion": "Sesión finalizada (Para hacer proyecto)",
+      "tecnico": "joss",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-147",
+      "fecha": "2026-12-07 04:22",
+      "equipo": "CCR-009",
+      "accion": "Sesión finalizada (Tarea)",
+      "tecnico": "joss",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-146",
+      "fecha": "2026-12-07 04:20",
+      "equipo": "CCR-008",
+      "accion": "Uso asignado (SES-845) - Motivo: Para hacer proyecto",
+      "tecnico": "joss",
+      "resultado": "En proceso"
+    },
+    {
+      "folio": "REP-145",
+      "fecha": "2026-12-07 04:13",
+      "equipo": "CCR-009",
+      "accion": "Uso asignado (SES-584) - Motivo: Tarea",
+      "tecnico": "joss",
+      "resultado": "En proceso"
+    },
+    {
+      "folio": "REP-144",
+      "fecha": "2026-12-07 04:00",
+      "equipo": "CCR-001",
+      "accion": "Cambio de estado a En línea",
+      "tecnico": "yanpol",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-143",
+      "fecha": "2026-12-07 04:00",
+      "equipo": "CCR-001",
+      "accion": "Cambio de estado a En sesión",
+      "tecnico": "yanpol",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-142",
+      "fecha": "2026-12-07 04:00",
+      "equipo": "CCR-001",
+      "accion": "Cambio de estado a Mantenimiento",
+      "tecnico": "yanpol",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-141",
+      "fecha": "2026-12-07 04:00",
+      "equipo": "CCR-003",
+      "accion": "Sesión finalizada (Para hacer proyecto)",
+      "tecnico": "luis vazquez",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-140",
+      "fecha": "2026-12-07 04:00",
+      "equipo": "CCR-003",
+      "accion": "Uso asignado (SES-730) - Motivo: Para hacer proyecto",
+      "tecnico": "luis vazquez",
+      "resultado": "En proceso"
+    },
+    {
+      "folio": "REP-139",
+      "fecha": "2026-12-07 03:49",
+      "equipo": "CCR-001",
+      "accion": "Cambio de estado a En línea",
+      "tecnico": "yanpol",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-138",
+      "fecha": "2026-12-07 03:49",
+      "equipo": "CCR-001",
+      "accion": "Cambio de estado a Mantenimiento",
+      "tecnico": "yanpol",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-137",
+      "fecha": "2026-12-07 03:44",
+      "equipo": "CCR-001",
+      "accion": "Cambio de estado a En línea",
+      "tecnico": "yanpol",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-136",
+      "fecha": "2026-12-07 03:44",
+      "equipo": "CCR-001",
+      "accion": "Cambio de estado a Mantenimiento",
+      "tecnico": "yanpol",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-135",
+      "fecha": "2026-12-07 03:44",
+      "equipo": "CCR-001",
+      "accion": "Cambio de estado a En sesión",
+      "tecnico": "yanpol",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-134",
+      "fecha": "2026-12-07 03:27",
+      "equipo": "CCR-008",
+      "accion": "Sesión finalizada (Para hacer proyecto)",
+      "tecnico": "joss",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-133",
+      "fecha": "2026-12-07 03:27",
+      "equipo": "CCR-008",
+      "accion": "Uso asignado (SES-464) - Motivo: Para hacer proyecto",
+      "tecnico": "joss",
+      "resultado": "En proceso"
+    },
+    {
+      "folio": "REP-132",
+      "fecha": "2026-12-03 18:22",
+      "equipo": "CCR-003",
+      "accion": "Sesión finalizada (Solo uso libre)",
+      "tecnico": "clippytepapeaXD",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-131",
+      "fecha": "2026-12-03 18:22",
+      "equipo": "CCR-003",
+      "accion": "Uso asignado (SES-757) - Motivo: Solo uso libre",
+      "tecnico": "clippytepapeaXD",
+      "resultado": "En proceso"
+    },
+    {
+      "folio": "REP-130",
+      "fecha": "2026-12-03 18:10",
+      "equipo": "CCR-008",
+      "accion": "Cambio de estado a En línea",
+      "tecnico": "Administrador CCR",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-129",
+      "fecha": "2026-12-03 18:10",
+      "equipo": "CCR-005",
+      "accion": "Cambio de estado a En línea",
+      "tecnico": "Administrador CCR",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-128",
+      "fecha": "2026-12-03 18:10",
+      "equipo": "CCR-005",
+      "accion": "Cambio de estado a Mantenimiento",
+      "tecnico": "Administrador CCR",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-127",
+      "fecha": "2026-12-03 18:10",
+      "equipo": "CCR-003",
+      "accion": "Cambio de estado a En línea",
+      "tecnico": "Administrador CCR",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-126",
+      "fecha": "2026-12-03 18:10",
+      "equipo": "CCR-003",
+      "accion": "Cambio de estado a Mantenimiento",
+      "tecnico": "Administrador CCR",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-125",
+      "fecha": "2026-12-03 18:10",
+      "equipo": "CCR-002",
+      "accion": "Cambio de estado a En línea",
+      "tecnico": "Administrador CCR",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-124",
+      "fecha": "2026-12-03 18:10",
+      "equipo": "CCR-001",
+      "accion": "Cambio de estado a En línea",
+      "tecnico": "Administrador CCR",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-123",
+      "fecha": "2026-12-03 18:10",
+      "equipo": "CCR-006",
+      "accion": "Cambio de estado a En línea",
+      "tecnico": "Administrador CCR",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-122",
+      "fecha": "2026-12-03 18:10",
+      "equipo": "CCR-002",
+      "accion": "Cambio de estado a Mantenimiento",
+      "tecnico": "Administrador CCR",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-121",
+      "fecha": "2026-12-03 18:09",
+      "equipo": "CCR-007",
+      "accion": "Sesión finalizada (Para hacer proyecto)",
+      "tecnico": "Usuario Operativo",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-120",
+      "fecha": "2026-12-03 18:06",
+      "equipo": "CCR-007",
+      "accion": "Uso asignado (SES-824) - Motivo: Para hacer proyecto",
+      "tecnico": "Usuario Operativo",
+      "resultado": "En proceso"
+    },
+    {
+      "folio": "REP-119",
+      "fecha": "2026-12-03 17:59",
+      "equipo": "CCR-009",
+      "accion": "Alta de nuevo nodo: Lab PC 9 (192.168.10.18)",
+      "tecnico": "Administrador CCR",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-118",
+      "fecha": "2026-12-03 17:59",
+      "equipo": "CCR-008",
+      "accion": "Cambio de estado a Mantenimiento",
+      "tecnico": "Administrador CCR",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-117",
+      "fecha": "2026-12-03 17:59",
+      "equipo": "CCR-008",
+      "accion": "Cambio de estado a En sesión",
+      "tecnico": "Administrador CCR",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-116",
+      "fecha": "2026-12-03 17:59",
+      "equipo": "CCR-008",
+      "accion": "Alta de nuevo nodo: Lab PC 8 (192.168.10.17)",
+      "tecnico": "Administrador CCR",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-115",
+      "fecha": "2026-12-03 17:59",
+      "equipo": "CCR-005",
+      "accion": "Cambio de estado a En sesión",
+      "tecnico": "Administrador CCR",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-114",
+      "fecha": "2026-12-03 17:59",
+      "equipo": "CCR-006",
+      "accion": "Cambio de estado a Mantenimiento",
+      "tecnico": "Administrador CCR",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-113",
+      "fecha": "2026-12-03 17:58",
+      "equipo": "CCR-006",
+      "accion": "Cambio de estado a En sesión",
+      "tecnico": "Administrador CCR",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-112",
+      "fecha": "2026-12-03 17:58",
+      "equipo": "CCR-003",
+      "accion": "Cambio de estado a En sesión",
+      "tecnico": "Administrador CCR",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-111",
+      "fecha": "2026-12-03 17:58",
+      "equipo": "CCR-007",
+      "accion": "Alta de nuevo nodo: Lab PC 7 (192.168.10.16)",
+      "tecnico": "Administrador CCR",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-110",
+      "fecha": "2026-12-03 03:26",
+      "equipo": "CCR-002",
+      "accion": "Inicio de sesión remota (SES-844)",
+      "tecnico": "Administrador CCR",
+      "resultado": "En proceso"
+    },
+    {
+      "folio": "REP-109",
+      "fecha": "2026-12-03 03:21",
+      "equipo": "CCR-006",
+      "accion": "Alta de nuevo nodo: Lab PC 6 (192.168.10.15)",
+      "tecnico": "Administrador CCR",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-108",
+      "fecha": "2026-12-03 03:21",
+      "equipo": "CCR-005",
+      "accion": "Alta de nuevo nodo: Lab PC 5 (192.168.10.14)",
+      "tecnico": "Administrador CCR",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-107",
+      "fecha": "2026-12-03 03:20",
+      "equipo": "CCR-004",
+      "accion": "Alta de nuevo nodo: Lab PC 4 (192.168.10.13)",
+      "tecnico": "Administrador CCR",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-106",
+      "fecha": "2026-12-03 03:20",
+      "equipo": "CLI-01",
+      "accion": "Alta de cliente: Laboratorio de Computo de la UMB",
+      "tecnico": "Administrador CCR",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-105",
+      "fecha": "2026-12-03 03:20",
+      "equipo": "CCR-001",
+      "accion": "Cambio de estado a Mantenimiento",
+      "tecnico": "Administrador CCR",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-104",
+      "fecha": "2026-12-03 03:19",
+      "equipo": "CCR-001",
+      "accion": "Inicio de sesión remota (SES-237)",
+      "tecnico": "Administrador CCR",
+      "resultado": "En proceso"
+    },
+    {
+      "folio": "REP-103",
+      "fecha": "2026-12-03 03:19",
+      "equipo": "CCR-003",
+      "accion": "Alta de nuevo nodo: Lab PC 3 (192.168.10.12)",
+      "tecnico": "Administrador CCR",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-102",
+      "fecha": "2026-12-03 03:19",
+      "equipo": "CCR-002",
+      "accion": "Alta de nuevo nodo: Lab PC 2 (192.168.10.11)",
+      "tecnico": "Administrador CCR",
+      "resultado": "Completado"
+    },
+    {
+      "folio": "REP-101",
+      "fecha": "2026-12-03 03:19",
+      "equipo": "CCR-001",
+      "accion": "Alta de nuevo nodo: Lab PC 1 (192.168.10.10)",
+      "tecnico": "Administrador CCR",
+      "resultado": "Completado"
+    }
+  ],
+  "ajustes": {
+    "serverIp": "192.168.10.1",
+    "port": 8443,
+    "timeout": 15,
+    "require2FA": true,
+    "autoLog": true
+  }
+}
