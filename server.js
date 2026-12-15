@@ -9,6 +9,7 @@ const DB_PATH = path.join(__dirname, "db.json");
 
 app.use(cors());
 app.use(express.json());
+app.use(express.static(__dirname));
 
 function readDB() {
   const raw = fs.readFileSync(DB_PATH, "utf8");
@@ -40,7 +41,10 @@ function addLog(db, equipo, accion, tecnico, resultado) {
   });
 }
 
-// Login
+app.get("/", (req, res) => {
+  res.sendFile(path.join(__dirname, "INDEX.html"));
+});
+
 app.post("/api/auth/login", (req, res) => {
   const { email, pass } = req.body;
   const db = readDB();
@@ -62,7 +66,6 @@ app.post("/api/auth/login", (req, res) => {
   });
 });
 
-// Registro (siempre crea rol "user" por seguridad y registra aceptación única de Términos y Privacidad)
 app.post("/api/auth/register", (req, res) => {
   const { nombre, email, pass, acceptedLegal } = req.body;
   if (!nombre || !email || !pass) {
@@ -105,9 +108,7 @@ app.post("/api/auth/register", (req, res) => {
   });
 });
 
-// Obtener estado completo del sistema (respeta restricción de rol)
 app.get("/api/state", (req, res) => {
-  res.sendFile(path.join(__dirname, "INDEX.html"));
   const db = readDB();
   const rol = (req.headers["x-user-role"] || "user").toLowerCase();
   const isAdmin = rol === "admin";
@@ -122,7 +123,6 @@ app.get("/api/state", (req, res) => {
   });
 });
 
-// Solo ADMIN: Agregar equipo (IP automática desde Ajustes y usuario por defecto)
 app.post("/api/nodos", requireAdmin, (req, res) => {
   const { nombre, cliente, so, tecnico } = req.body;
   const db = readDB();
@@ -154,7 +154,6 @@ app.post("/api/nodos", requireAdmin, (req, res) => {
   res.status(201).json(nuevo);
 });
 
-// Solo ADMIN: Cambiar estado de equipo
 app.patch("/api/nodos/:id/estado", requireAdmin, (req, res) => {
   const { estado, tecnico } = req.body;
   const estadosValidos = ["En línea", "En sesión", "Mantenimiento"];
@@ -175,7 +174,6 @@ app.patch("/api/nodos/:id/estado", requireAdmin, (req, res) => {
   res.json(nodo);
 });
 
-// Solo ADMIN: Eliminar equipo
 app.delete("/api/nodos/:id", requireAdmin, (req, res) => {
   const { tecnico } = req.body || {};
   const db = readDB();
@@ -194,7 +192,6 @@ app.delete("/api/nodos/:id", requireAdmin, (req, res) => {
   res.json({ ok: true });
 });
 
-// ADMIN y USUARIO: Iniciar / asignar sesión remota con motivo
 app.post("/api/sesiones", (req, res) => {
   const { equipoId, motivo, tecnico, usuario } = req.body;
   const db = readDB();
@@ -236,7 +233,6 @@ app.post("/api/sesiones", (req, res) => {
   res.status(201).json(nuevaSesion);
 });
 
-// USUARIO: Agregar a la lista de espera (una entrada por usuario)
 app.post("/api/lista-espera", (req, res) => {
   const userId = (req.headers["x-user-id"] || "").trim();
   const nombre = (req.body.nombre || "").trim();
@@ -262,7 +258,6 @@ app.post("/api/lista-espera", (req, res) => {
   res.status(existente ? 200 : 201).json({ posicion, listaEspera: db.listaEspera });
 });
 
-// USUARIO: Salir de la lista de espera
 app.delete("/api/lista-espera", (req, res) => {
   const userId = (req.headers["x-user-id"] || "").trim();
   if (!userId) {
@@ -280,7 +275,6 @@ app.delete("/api/lista-espera", (req, res) => {
   res.json({ ok: true, listaEspera: db.listaEspera });
 });
 
-// ADMIN (cualquier sesión) y USUARIO (solo su propia sesión): Finalizar / liberar sesión remota
 app.delete("/api/sesiones/:idSes", (req, res) => {
   const { tecnico, usuario } = req.body || {};
   const rol = (req.headers["x-user-role"] || "user").toLowerCase();
@@ -309,7 +303,6 @@ app.delete("/api/sesiones/:idSes", (req, res) => {
   res.json({ ok: true });
 });
 
-// Solo ADMIN: Registrar cliente
 app.post("/api/clientes", requireAdmin, (req, res) => {
   const { empresa, contacto, plan, tecnico } = req.body;
   const db = readDB();
@@ -329,7 +322,6 @@ app.post("/api/clientes", requireAdmin, (req, res) => {
   res.status(201).json(nuevoCliente);
 });
 
-// Solo ADMIN: Eliminar cliente
 app.delete("/api/clientes/:id", requireAdmin, (req, res) => {
   const { tecnico } = req.body || {};
   const db = readDB();
@@ -346,7 +338,6 @@ app.delete("/api/clientes/:id", requireAdmin, (req, res) => {
   res.json({ ok: true });
 });
 
-// Solo ADMIN: Eliminar registro de bitácora
 app.delete("/api/bitacora/:folio", requireAdmin, (req, res) => {
   const db = readDB();
   const idx = db.bitacora.findIndex((b) => b.folio === req.params.folio);
@@ -360,7 +351,6 @@ app.delete("/api/bitacora/:folio", requireAdmin, (req, res) => {
   res.json({ ok: true });
 });
 
-// Solo ADMIN: Guardar ajustes
 app.put("/api/ajustes", requireAdmin, (req, res) => {
   const db = readDB();
   db.ajustes = { ...db.ajustes, ...req.body };
@@ -373,5 +363,5 @@ const { registerTranslateRoute } = require("./translate-route");
 registerTranslateRoute(app);
 
 app.listen(PORT, () => {
-  console.log(`Servidor CCR corriendo en http://localhost:${3000}`);
+  console.log(`Servidor CCR corriendo en puerto ${PORT}`);
 });
